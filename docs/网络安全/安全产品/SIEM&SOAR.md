@@ -1,10 +1,3 @@
----
-title: SIEM/SOAR
-sidebar_label: SIEM/SOAR
-slug: SIEM
-description: 介绍 SIEM 的日志接入、关联检测与调查，以及 SOAR 如何通过剧本编排跨系统响应。
----
-
 **SIEM**（Security Information and Event Management，安全信息与事件管理）集中采集和分析安全数据，用于威胁检测、调查溯源和审计。**SOAR**（Security Orchestration, Automation and Response，安全编排、自动化与响应）把调查和处置步骤编排成可执行的剧本（Playbook），协调安全工具与人员完成响应。
 
 两者经常在安全运营中心（SOC）配套使用。SIEM 提供告警与调查证据，SOAR 接手重复性调查和跨系统响应，并把处置结果写回事件或工单。两种能力可以由同一平台提供，也可以由独立产品集成。SIEM 可以单独支持检测与调查，SOAR 也可以直接接收 EDR、邮件安全平台等系统的告警。[澳大利亚网络安全中心：SIEM 与 SOAR 实施指南](https://www.cyber.gov.au/publication/implementing-siem-and-soar-platforms-practitioner-guidance)
