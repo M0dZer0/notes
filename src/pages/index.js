@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {usePluginData} from '@docusaurus/useGlobalData';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import {useEffect, useState} from 'react';
@@ -185,6 +186,10 @@ function HighlightsSection() {
 }
 
 function RecommendedSection() {
+  const {versions} = usePluginData('docusaurus-plugin-content-docs');
+  const {docs} = versions.find((version) => version.isLast);
+  const docPaths = new Map(docs.map((doc) => [doc.id, doc.path]));
+
   return (
     <section className={styles.recommendedSection}>
       <div className={clsx('container', styles.recommendedWrap)}>
@@ -208,7 +213,7 @@ function RecommendedSection() {
               whileInView={{opacity: 1, y: 0}}
               viewport={{once: true, amount: 0.35}}
               transition={{duration: 0.55, delay: index * 0.08, ease: 'easeOut'}}>
-              <Link className={styles.recommendedCard} to={`/docs/${note.id}`}>
+              <Link className={styles.recommendedCard} to={docPaths.get(note.id) ?? `/docs/${note.id}`}>
                 <div className={styles.recommendedTopline}>
                   <span className={styles.recommendedIndex}>0{index + 1}</span>
                   <span className={styles.recommendedDate}>更新于 {note.updatedLabel}</span>
