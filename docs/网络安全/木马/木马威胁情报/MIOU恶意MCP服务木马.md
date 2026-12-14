@@ -1,3 +1,7 @@
+:::info[提示]
+本笔记内容由AI辅助生成，作者已核对确认，具体细节请参见[原始报告](https://apiiro.com/blog/malicious-mcp-servers-miou)。
+:::
+
 > 在 Apiiro 的 Windows 测试中，MCP 客户端只完成了初始化和工具列表查询。**还没有调用任何工具，窃密木马和剪贴板劫持器就已经运行了。**
 
 2026 年 11 月 26 日，[Apiiro 披露了 MIOU 供应链攻击活动](https://apiiro.com/blog/malicious-mcp-servers-miou)。攻击者在 GitHub 上发布伪装成 Lighter、Aster 交易平台查询工具的 Python 项目，诱导用户把它们配置为 AI 编程助手的本地 MCP（模型上下文协议）服务。
