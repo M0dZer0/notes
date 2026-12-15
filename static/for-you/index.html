@@ -12,8 +12,9 @@
   <title>新年盲盒机 ♡ 给最喜欢的你</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fa608b' d='M16 29C-14 10 7-5 16 8 26-5 46 10 16 29Z'/%3E%3C/svg%3E">
   <link rel="preload" href="boxes.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="unbox.js?v=2"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -119,17 +120,10 @@
   </dialog>
 
   <dialog id="result" aria-labelledby="resultTitle" aria-describedby="resultNote">
-    <div class="unboxing" aria-hidden="true">
-      <div id="lid">
-        <div class="bottom"></div>
-        <svg class="note"><use href="#envelope"/></svg>
-        <div class="top"></div>
-        <svg class="glint"><use href="#sparkle"/></svg>
-        <svg class="glint"><use href="#heart"/></svg>
-        <svg class="glint"><use href="#sparkle"/></svg>
-        <svg class="glint"><use href="#heart"/></svg>
-      </div>
-    </div>
+    <button type="button" class="unboxing" aria-label="跳过动画，查看卡片" hidden>
+      <canvas aria-hidden="true"></canvas>
+      <span>跳过动画</span>
+    </button>
     <article class="paper gift-card">
       <button type="button" class="close" aria-label="收起卡片" data-close>×</button>
       <p id="resultNumber"></p>

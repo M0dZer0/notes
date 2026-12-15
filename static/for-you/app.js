@@ -16,6 +16,8 @@ const grid = $('#boxes');
 const action = $('#open');
 const hint = $('#hint');
 const result = $('#result');
+const unboxing = $('.unboxing');
+const card = $('.gift-card');
 const letter = $('#letter');
 const number = (i) => String(i + 1).padStart(2, '0');
 const ready = surprises.every(({ gift }) => gift.trim());
@@ -39,8 +41,6 @@ const buttons = surprises.map((_, i) => {
   button.setAttribute('aria-label', number(i) + ' 号盲盒');
   button.style.setProperty('--column', (i % 3) * 50 + '%');
   button.style.setProperty('--row', Math.floor(i / 3) * 50 + '%');
-  // 盒盖的接缝在三行插画中的位置略有不同。
-  button.style.setProperty('--cut', ['50.5%', '46%', '42%'][Math.floor(i / 3)]);
   button.innerHTML = '<span class="parcel" aria-hidden="true"></span><span class="tag">' + number(i) + '</span>';
   button.addEventListener('click', () => {
     selected = i;
@@ -77,7 +77,7 @@ action.addEventListener('click', () => {
   }
   const stored = savedChoice();
   if (stored !== null) selected = stored;
-  const replay = opened === selected;
+  const origin = buttons[selected].querySelector('.parcel').getBoundingClientRect();
   opened = selected;
   if (ready && stored === null) {
     try { localStorage.setItem(storageKey, String(opened)); } catch { /* 当前页仍可保留选择。 */ }
@@ -88,11 +88,42 @@ action.addEventListener('click', () => {
   $('#resultTitle').textContent = gift || '给你的一句悄悄话';
   $('#resultNote').textContent = note;
   $('#postscript').hidden = Boolean(gift);
-  result.classList.toggle('unwrap', !replay && !reducedMotion.matches);
-  const lid = $('#lid');
-  lid.style.cssText = buttons[opened].style.cssText;
+  const canvas = unboxing.querySelector('canvas');
+  const animate = !reducedMotion.matches && typeof playUnboxing === 'function' && Boolean(canvas.getContext('2d'));
+  card.hidden = animate;
+  unboxing.hidden = !animate;
+  result.classList.toggle('unwrap', animate);
+  if (animate) {
+    result.setAttribute('aria-labelledby', 'resultNumber');
+    result.removeAttribute('aria-describedby');
+  }
   result.showModal();
-  [0,4,7,12,16].forEach((n,i) => chime(n, i * 0.14));
+  if (!animate) return;
+  stopAnimation = playUnboxing(canvas, opened, {
+    x: origin.left + origin.width / 2,
+    y: origin.top + origin.height / 2,
+    width: origin.width,
+  }, chime, () => { card.hidden = false; }, showCard);
+});
+
+let stopAnimation;
+function showCard() {
+  if (!stopAnimation) return;
+  stopAnimation();
+  stopAnimation = undefined;
+  result.classList.remove('unwrap');
+  result.setAttribute('aria-labelledby', 'resultTitle');
+  result.setAttribute('aria-describedby', 'resultNote');
+  unboxing.hidden = true;
+  card.hidden = false;
+  if (result.open) $('#resultTitle').focus({ preventScroll: true });
+}
+unboxing.addEventListener('click', showCard);
+result.addEventListener('close', () => {
+  if (!result.open) showCard();
+});
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) showCard();
 });
 
 $('#read').addEventListener('click', () => letter.showModal());
