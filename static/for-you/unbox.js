@@ -11,7 +11,7 @@ const giftWraps = [
   ['#ffbed2', 'gingham', '#ee6995', '#b3396a'],
 ];
 
-function playUnboxing(canvas, index, origin, onCue, reveal, finish) {
+function createGiftPainter(canvas, index, origin) {
   const ctx = canvas.getContext('2d');
   const [paper, print, silk, fold] = giftWraps[index];
   const ink = '#733d40';
@@ -20,6 +20,7 @@ function playUnboxing(canvas, index, origin, onCue, reveal, finish) {
   const mix = (a, b, p) => a + (b - a) * p;
   const smooth = x => x * x * (3 - 2 * x);
   let t = 0;
+  let pose;
   const ease = (a, b) => smooth(clamp((t - a) / (b - a)));
   const fade = (a, b) => 1 - ease(a, b);
   function layer(draw) {
@@ -111,8 +112,8 @@ function playUnboxing(canvas, index, origin, onCue, reveal, finish) {
     const up = clamp((t - 2.03) / .71);
     layer(() => {
       ctx.globalAlpha *= fade(2.36, 2.74);
-      ctx.translate(-237 * up ** 1.65, -350 * up + 120 * up ** 2 - 7 * sin(PI * ease(1.88, 2.03)));
-      ctx.rotate(-.75 * up * up + .035 * sin(PI * ease(1.88, 2.03)));
+      ctx.translate(-237 * up ** 1.65, -487 * up + 257 * up ** 2);
+      ctx.rotate(-.75 * up * up + .012 * pose.sway);
       paint(crown, paper);
       paint(crown, gradient(0,-81,0,-39,'#fff9e982','#fffdf52c'), null);
       paint(cover, paper);
@@ -141,7 +142,7 @@ function playUnboxing(canvas, index, origin, onCue, reveal, finish) {
     layer(() => {
       ctx.translate(0, -61);
       ctx.scale(side, 1);
-      ctx.rotate(-.04 * side + .24 * pull + .07 * sin(t * 11 + side));
+      ctx.rotate(-.04 * side + .24 * pull + .07 * sin(t * 11 + side) + pose.sway * .08);
       ctx.scale(length ** .77, length ** .48);
       ctx.globalAlpha *= clamp(length * 6);
       const back = 'M6 -4C37 -34 102 -58 122 -17C120 7 83 25 13 8Z';
@@ -260,10 +261,24 @@ function playUnboxing(canvas, index, origin, onCue, reveal, finish) {
       97 + reach * 53 + pull * 77 + loose * (5 + 15 * sin(falling * 8)),
       65 - reach * 41 - pull * 114 - wave * 32 + 89 * loose + 302 * falling**2 + .32 * sink,
     ];
+    // Anchor the grabbed end to the finger. Keep the other end free to
+    // slip through the knot. After release blend into the falling strip.
+    const grip = pose.grip;
+    const held = grip?.side === side ? fade(1.30, 1.77) : 0;
+    if (held) {
+      tip[0] = mix(tip[0], 97 + grip.x, held);
+      tip[1] = mix(tip[1], 65 + grip.y, held);
+    }
+    tip[0] += side * pose.sway * 13;
     const start = [x,y];
     const a = [x + 43 + reach * 18 - loose * 12, y + 17 + reach * 22 - pull * 79 + 28 * slip];
     const b = [tip[0] - 38 + 50 * loose + 29 * sin(PI * 3 * falling),
       tip[1] - 46 + wave * 72 - loose * 52 - 32 * sin(PI * falling)];
+    if (held) {
+      a[1] = mix(a[1], y + (tip[1]-y)*.17 - pull*15, held);
+      b[0] = mix(b[0], tip[0] - 38 - pull * 25, held);
+      b[1] = mix(b[1], mix(tip[1], y, .36), held);
+    }
     // At the underside the two halves meet with a horizontal tangent as
     // gravity takes over. They fall as one U-shaped length of ribbon.
     const slack = ease(1.54, 1.86);
@@ -285,8 +300,8 @@ function playUnboxing(canvas, index, origin, onCue, reveal, finish) {
       const twist = u => {
         if (u < join) return loose * (.77*sin(PI * u / join) + .45*slip);
         const v = (u - join) / (1 - join);
-        return wave * .82 + (.3 + .26 * loose) * sin(v * PI * 2)
-          + pull * PI * v + loose * sin(v * 4 - falling * 8) * v * (1 - v) * 3.8;
+        return (wave * .82 + (.3 + .26 * loose) * sin(v * PI * 2)
+          + pull * PI * v + loose * sin(v * 4 - falling * 8) * v * (1 - v) * 3.8) * (1 - held * .77 * pull);
       };
       const width = u => {
         if (u < join) return 18 - 4 * loose - 6 * slack * (1-clamp(u*12));
@@ -325,7 +340,7 @@ function playUnboxing(canvas, index, origin, onCue, reveal, finish) {
     layer(() => {
       ctx.globalAlpha *= fade(.92,1.22);
       ctx.translate(10 + 96 * free, -56 - 6 * free);
-      ctx.rotate(-.74 + .23 * sin(t * 8) + .3 * free);
+      ctx.rotate(-.74 + .23 * sin(t * 8) + .3 * free + pose.sway * .42);
       paint('M0 0Q18 15 5 69',null,ink,1.8);
       paint('M-12 69L-3 61H13L22 70V111Q22 115 18 115H-10Q-14 115 -14 110Z','#fff8dd',ink,1.7);
       oval(5,69,3,3,ink);
@@ -405,10 +420,9 @@ function playUnboxing(canvas, index, origin, onCue, reveal, finish) {
     }
   }
 
-  function frame(width, height) {
-    const enter = 1 - (1-clamp(t/.55))**3;
-    const size = Math.min(width / 580, height / 635, 1.17);
-    const scale = mix(origin.width / 341, size, enter) + size * .045 * sin(PI * ease(.24,.64));
+  function frame(width, height, size) {
+    const enter = 1 - (1-clamp(t/.36))**3;
+    const scale = mix(origin.width / 341, size, enter) + size * .045 * sin(PI * ease(.13,.36));
     const x = mix(origin.x, width / 2, enter);
     const y = mix(origin.y, height / 2, enter) - 56 * sin(PI * enter);
     const leave = ease(3.31, 3.58);
@@ -431,12 +445,15 @@ function playUnboxing(canvas, index, origin, onCue, reveal, finish) {
     });
     const retreat = 206 * descent;
     const rotation = -.09 * (1-enter) + .06 * sin(enter * 2 * PI) +
-      .026 * sin(11*t) * ease(.4,.85) * fade(1.34,1.85);
-    ctx.rotate(rotation);
+      .026 * sin(11*t) * ease(1.30,1.55) * fade(1.55,1.85);
+    ctx.translate(pose.sway * 25, -Math.abs(pose.sway) * 12);
+    ctx.rotate(rotation + pose.sway * .15);
+    // The pulled tail stays in front. The free end slips over the far edge.
+    const front = pose.grip?.side || -1;
     layer(() => {
       ctx.translate(0, retreat);
       ctx.globalAlpha *= 1 - descent;
-      if (t >= 1.38 && t < 2.5) tail(1, true);
+      if (t >= 1.38 && t < 2.5) tail(-front, true);
       paint(rim,paper);
       paint('M-131 -3L-104 -37H105L132 -3Z', gradient(0,-37,0,-3,'#9b4a4a','#ed9a80','#ffda9c'),ink,1.5);
       if (t > 1.92) {
@@ -451,15 +468,19 @@ function playUnboxing(canvas, index, origin, onCue, reveal, finish) {
       drawBody();
       if (t < 2.75) drawLid();
       if (t < 2.38) {
-        if (t < 1.38) tail(1, true);
-        tail(-1, false);
+        if (t < 1.38) tail(-front, true);
+        tail(front, false);
       }
       if (index === 2 && t < 1.22) tag();
-      bowLoop(-1, ease(.62,1.28));
-      bowLoop(1, ease(.755,1.39));
+      for (const side of [-1,1]) {
+        const leading = pose.grip?.side === side;
+        bowLoop(side, ease(leading ? .36 : .47, leading ? 1.24 : 1.39));
+      }
       knot();
+      if (pose.hints) drawHandles();
     });
     if (t > 2.10) scatter();
+    if (Math.abs(pose.sway) > .22) shakeMarks();
     ctx.globalCompositeOperation = 'source-atop';
     ctx.fillStyle = texture;
     ctx.fillRect(-400,-400,800,800);
@@ -471,18 +492,41 @@ function playUnboxing(canvas, index, origin, onCue, reveal, finish) {
     ctx.restore();
   }
 
-  let tick;
-  let start;
-  let nextCue = 0;
-  const cues = [[.38, 4], [.9, 7], [1.33, 9], [2.03, 7], [2.25, 12], [2.43, 16], [2.69, 19], [3.10, 24]];
-  function animate(now) {
-    if (start === undefined) start = now;
-    t = (now - start) / 1000;
-    if (t >= 3.57) { finish(); return; }
-    if (t >= 3.24 && reveal) {
-      reveal();
-      reveal = null;
-    }
+  function drawHandles() {
+    for (const side of [-1, 1]) layer(() => {
+      if (pose.grip && pose.grip.side !== side) return;
+      const pulse = pose.pulse;
+      ctx.scale(side, 1);
+      ctx.globalAlpha *= pose.hints;
+      ctx.translate(94, 57);
+      if (pose.grip) ctx.translate(pose.grip.x, pose.grip.y);
+      const ring = new Path2D();
+      ring.arc(0, 0, 29 + pulse * 3, 0, 2*PI);
+      paint(ring, '#fff7f336', '#fffdfa', 5);
+      ctx.setLineDash([5, 6]);
+      paint(ring, null, '#df4771', 2.5);
+      ctx.setLineDash([]);
+      ctx.translate(7*pulse, 0);
+      const arrow = 'M44 2Q73 15 109 -4M92 -13L112 -5 101 15';
+      paint(arrow, null, '#fffaf4', 11);
+      paint(arrow, null, '#e54a74', 5.5);
+    });
+  }
+
+  function shakeMarks() {
+    for (const side of [-1, 1]) layer(() => {
+      ctx.scale(side, 1);
+      ctx.globalAlpha *= Math.abs(pose.sway);
+      paint('M170 -59 Q199 -29 174 3M188 -73 Q217 -46 207 -16', null, '#fff8ea', 7);
+      ctx.translate(193, 54);
+      ctx.rotate(.25);
+      paint(spark, '#ffdf89', '#fff6e4');
+    });
+  }
+
+  return (time, state, scale) => {
+    t = time;
+    pose = state;
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     const dpr = Math.min(devicePixelRatio, 3, 1920 / Math.max(width, height));
@@ -492,23 +536,6 @@ function playUnboxing(canvas, index, origin, onCue, reveal, finish) {
       canvas.height = h;
     }
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    try {
-      frame(width, height);
-    } catch (error) {
-      console.warn('开盒动画无法播放，直接展示卡片。', error);
-      finish();
-      return;
-    }
-    while (nextCue < cues.length && t >= cues[nextCue][0]) {
-      const [at, pitch] = cues[nextCue++];
-      if (t - at < .14) onCue(pitch);
-    }
-    tick = requestAnimationFrame(animate);
-  }
-  tick = requestAnimationFrame(animate);
-  return () => {
-    cancelAnimationFrame(tick);
-    // Do not retain a full-screen buffer or flash the last frame on replay.
-    canvas.width = canvas.height = 0;
+    frame(width, height, scale);
   };
 }
