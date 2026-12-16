@@ -12,12 +12,14 @@
   <title>新年盲盒机 ♡ 给最喜欢的你</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fa608b' d='M16 29C-14 10 7-5 16 8 26-5 46 10 16 29Z'/%3E%3C/svg%3E">
   <link rel="preload" href="boxes.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=4">
-  <link rel="stylesheet" href="catalog.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="catalog.css?v=5">
+  <link rel="stylesheet" href="shake.css?v=5">
   <script defer src="unbox.js?v=3"></script>
-  <script defer src="ribbon.js?v=4"></script>
-  <script defer src="app.js?v=4"></script>
-  <script defer src="catalog.js?v=4"></script>
+  <script defer src="shake.js?v=5"></script>
+  <script defer src="ribbon.js?v=5"></script>
+  <script defer src="app.js?v=5"></script>
+  <script defer src="catalog.js?v=5"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -86,12 +88,12 @@
       <div class="machine">
         <div id="boxes" role="group" aria-label="九只盲盒，任选一只" aria-describedby="hint"></div>
         <div class="controls">
-          <button id="shake" type="button" aria-haspopup="dialog">
-            <svg aria-hidden="true"><use href="#shakeSymbol"/></svg>摇一摇
+          <button id="shake" type="button" aria-haspopup="dialog" aria-controls="guess">
+            <svg aria-hidden="true"><use href="#shakeSymbol"/></svg><span>摇一摇</span>
           </button>
-          <button id="open" type="button" aria-haspopup="dialog">
+          <button id="open" type="button" aria-haspopup="dialog" aria-controls="result">
             <svg aria-hidden="true"><use href="#heart"/></svg>
-            <span id="actionText">开启盲盒</span>
+            <span id="actionText">拆盲盒</span>
           </button>
         </div>
       </div>
@@ -151,12 +153,11 @@
     </article>
   </dialog>
 
-  <dialog id="result" aria-labelledby="resultTitle" aria-describedby="resultNote">
-    <div class="unboxing" hidden>
-      <canvas aria-hidden="true"></canvas>
-      <div class="ritual">
-        <button type="button" id="back">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5L2 12L9 19M3 12H22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <dialog id="guess" aria-labelledby="guessTitle" aria-describedby="shakeHint">
+    <article class="ticket">
+      <div class="guess-tools">
+        <button type="button" id="swap" data-close>
+          <svg aria-hidden="true"><use href="#chevron"/></svg>
           <span>换一只</span>
         </button>
         <button type="button" id="motion" hidden aria-pressed="false" aria-label="开启手机摇盒">
@@ -165,21 +166,71 @@
           </svg>
           <span>手机摇盒</span>
         </button>
-        <div class="memo" aria-live="polite" aria-atomic="true">
+      </div>
+      <section class="guess-stage">
+        <h2 id="guessTitle" tabindex="-1" autofocus>
+          <svg aria-hidden="true"><use href="#heart"/></svg>
+          <span></span>
+          <svg aria-hidden="true"><use href="#heart"/></svg>
+        </h2>
+        <button type="button" id="shakeArea" aria-label="摇动礼盒获取线索" aria-describedby="shakeHint">
+          <canvas aria-hidden="true"></canvas>
+          <svg aria-hidden="true" class="wiggle" viewBox="0 0 240 82">
+            <g fill="none" stroke-linecap="round" stroke-width="3.2" stroke="#e98298">
+              <path d="M27 17Q13 32 20 54M15 10Q1 25 6 45M214 26Q228 42 221 64M226 18Q241 38 235 54"/>
+            </g>
+            <use href="#sparkle" x="28" y="51" width="21" height="25"/>
+            <use href="#sparkle" x="188" y="5" width="19" height="22"/>
+          </svg>
+        </button>
+        <p id="shakeHint">按住盒子左右晃，不会拆开哦</p>
+        <p id="motionInfo" role="status"></p>
+      </section>
+      <section class="guess-notes" aria-label="摇出的线索">
+        <ol id="clues" aria-live="polite" aria-atomic="true"></ol>
+        <div class="clue-actions">
+          <button type="button" id="compare" aria-haspopup="dialog" aria-controls="catalog">
+            <svg aria-hidden="true"><use href="#bookIcon"/></svg>看图鉴
+          </button>
+          <button type="button" id="shakeAgain">
+            <svg aria-hidden="true"><use href="#shakeSymbol"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12L11 16L17 9"/></svg>
+            <span>再摇一摇</span>
+          </button>
+        </div>
+        <button type="button" id="toUnwrap" aria-controls="result" aria-haspopup="dialog">
+          就拆这只<svg aria-hidden="true"><use href="#chevron"/></svg>
+        </button>
+      </section>
+    </article>
+  </dialog>
+
+  <dialog id="result" aria-labelledby="resultTitle" aria-describedby="resultNote">
+    <div class="unboxing" hidden>
+      <canvas aria-hidden="true"></canvas>
+      <div class="ritual">
+        <button type="button" id="back">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5L2 12L9 19M3 12H22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>换一只</span>
+        </button>
+        <div class="unwrap-title">
+          <p lang="en" aria-hidden="true">Just for you</p>
           <h2 tabindex="-1" autofocus><svg aria-hidden="true"><use href="#heart"/></svg><span id="boxTitle"></span><svg aria-hidden="true"><use href="#heart"/></svg></h2>
-          <p id="clue"></p>
         </div>
         <div id="ribbon" role="slider" aria-label="拉开蝴蝶结" aria-describedby="guide" tabindex="0"
-             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </div>
         <div class="instructions">
-          <p id="guide">捏住任一侧丝带，向外拉开</p>
-          <div class="clue-actions">
-            <button type="button" id="compare" aria-haspopup="dialog" aria-controls="catalog" hidden>
-              <svg aria-hidden="true"><use href="#bookIcon"/></svg>看图鉴
+          <p id="guide">按住圈里的丝带，向外拉开</p>
+          <div class="below-guide">
+            <button type="button" id="beforeShake" aria-controls="guess" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#shakeSymbol"/></svg>
+              <span>先摇一摇，拿线索</span>
+              <svg aria-hidden="true"><use href="#chevron"/></svg>
             </button>
-            <button type="button" id="shakeAgain"><svg aria-hidden="true"><use href="#shakeSymbol"/></svg><span>摇一摇</span></button>
+            <div class="pull-meter" aria-hidden="true"><span></span></div>
           </div>
-          <p id="motionInfo" role="status"></p>
         </div>
       </div>
     </div>

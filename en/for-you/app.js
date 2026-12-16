@@ -61,6 +61,7 @@ const $ = (selector) => document.querySelector(selector);
 const grid = $('#boxes');
 const action = $('#open');
 const hint = $('#hint');
+const guess = $('#guess');
 const result = $('#result');
 const unboxing = $('.unboxing');
 const card = $('.gift-card');
@@ -69,7 +70,8 @@ const number = (i) => String(i + 1).padStart(2, '0');
 const ready = !giftPreview && surprises.every(({ gift }) => gift.trim());
 const storageKey = 'for-you-2027-opened';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const clueIndex = surprises.map(() => -1);
+const clueCount = surprises.map(() => 0);
+let guessSession = null;
 
 function savedChoice() {
   if (!ready) return null;
@@ -105,7 +107,7 @@ const buttons = surprises.map((_, i) => {
   bindShelfShake(button, () => {
     selected = i;
     render();
-    inspectBox(true);
+    openGuess();
   });
   grid.append(button);
   return button;
@@ -117,27 +119,64 @@ function render() {
     button.disabled = ready && opened !== null && i !== opened;
   });
   const revisit = selected !== null && selected === opened;
-  hint.textContent = selected === null ? '挑一个喜欢的盲盒，拆开我的新年心意'
+  const count = selected === null ? 0 : clueCount[selected];
+  const collected = count > 0 && count === surprises[selected].clues.length;
+  hint.textContent = selected === null ? '挑一只盲盒，拆之前可以先摇一摇'
     : revisit ? number(selected) + ' 号盲盒，专属于你'
-    : '选中了 ' + number(selected) + ' 号，先摇一摇还是直接拆？';
-  $('#actionText').textContent = revisit ? '再看一次' : '开启盲盒';
+    : collected ? number(selected) + ' 号的线索集齐啦，猜到了吗？'
+    : count ? number(selected) + ' 号还有一条线索，再摇一次吧'
+    : '选中了 ' + number(selected) + ' 号，摇一摇可以拿线索哦';
+  $('#shake span').textContent = collected ? '看线索' : '摇一摇';
+  $('#actionText').textContent = revisit ? '再看一次' : '拆盲盒';
 }
 
-function showClue(i, next) {
-  const { clues } = surprises[i];
-  if (next) clueIndex[i] = (clueIndex[i] + 1) % clues.length;
-  const n = clueIndex[i];
-  $('#boxTitle').textContent = number(i) + ' 号盲盒' + (n < 0 ? '' : ' · 线索 ' + (n + 1) + '/' + clues.length);
-  $('#clue').textContent = n < 0 ? '按住盒身左右晃晃，猜猜里面是什么？' : clues[n];
-  $('#shakeAgain span').textContent = n < 0 ? '摇一摇' : '再摇一摇';
-  $('#compare').hidden = n < 0;
-  if (next && !reducedMotion.matches) {
-    $('.memo').animate([
-      { rotate: '0deg', scale: '.97' },
-      { rotate: '2.5deg', scale: '1.035' },
-      { rotate: '0deg', scale: '1' }
-    ], { duration: 400, easing: 'ease-out' });
-  }
+function showClues(i, active = -1) {
+  const list = $('#clues');
+  const complete = clueCount[i] === surprises[i].clues.length;
+  guess.classList.toggle('collected', complete);
+  $('#shakeAgain span').textContent = complete ? '线索集齐' : '再摇一摇';
+  $('#shakeAgain').disabled = complete || guess.classList.contains('shaking');
+  $('#shakeArea').setAttribute('aria-label', complete ? '晃一晃礼盒' : '摇动礼盒获取线索');
+  $('#compare').disabled = !clueCount[i];
+  surprises[i].clues.forEach((text, n) => {
+    const found = n < clueCount[i];
+    let line = list.children[n];
+    if (!line) {
+      line = document.createElement('li');
+      const label = document.createElement('span');
+      label.textContent = '线索 ' + (n + 1);
+      line.append(label, document.createElement('p'));
+      list.append(line);
+    }
+    line.className = found ? 'found' : 'waiting';
+    const copy = found ? text : n === 0 ? '听听里面有什么…' : '再摇一摇，解锁下一条';
+    if (line.lastElementChild.textContent !== copy) line.lastElementChild.textContent = copy;
+    if (n === active) line.classList.add('latest');
+  });
+}
+
+function stopGuess() {
+  guessSession?.destroy();
+  guessSession = null;
+}
+
+function openGuess() {
+  if (guess.open || result.open || !hasSelection('shake')) return;
+  stopGuess();
+  const i = selected;
+  const total = surprises[i].clues.length;
+  $('#guessTitle span').textContent = number(i) + ' 号线索卡';
+  $('#swap span').textContent = ready && opened !== null ? '返回' : '换一只';
+  showClues(i, clueCount[i] - 1);
+  guess.showModal();
+  $('.ticket').scrollTop = 0;
+  guessSession = handleGuess(guess, i, () => {
+    if (clueCount[i] === total) return;
+    clueCount[i]++;
+    showClues(i, clueCount[i] - 1);
+    render();
+  }, chime);
+  if (clueCount[i] < total) guessSession.shake();
 }
 
 // Reading clues and partial drags are reversible. Only a released knot counts.
@@ -170,23 +209,29 @@ function endSession() {
   result.classList.remove('unwrap');
 }
 
-function inspectBox(shakeFirst) {
-  if (result.open) return;
-  if (session) endSession();
-  if (selected === null) {
-    hint.textContent = '先点一下你喜欢的礼盒吧';
-    if (!reducedMotion.matches) {
-      buttons.forEach((button, i) => button.animate(
-        [{ transform: 'translateY(0)' }, { transform: 'translateY(-6%)' }, { transform: 'translateY(0)' }],
-        { duration: 360, delay: (i % 3 + Math.floor(i / 3)) * 65 }
-      ));
-    }
-    if (document.activeElement?.matches(':focus-visible')) buttons[0].focus({preventScroll: true});
-    return;
+function hasSelection(intent) {
+  if (selected !== null) return true;
+  hint.textContent = intent === 'shake' ? '先挑一只礼盒，再摇一摇拿线索'
+    : '先选一只礼盒，拆之前也能摇一摇';
+  if (!reducedMotion.matches) {
+    buttons.forEach((button, i) => button.animate(
+      [{ transform: 'translateY(0)' }, { transform: 'translateY(-6%)' }, { transform: 'translateY(0)' }],
+      { duration: 360, delay: (i % 3 + Math.floor(i / 3)) * 65 }
+    ));
   }
+  if (document.activeElement?.matches(':focus-visible')) buttons[0].focus({preventScroll: true});
+  return false;
+}
+
+function openPresent(from) {
+  if (result.open || guess.open || !hasSelection('unwrap')) return;
+  if (session) endSession();
   const i = selected;
-  const origin = buttons[i].querySelector('.parcel').getBoundingClientRect();
-  showClue(i, false);
+  const box = from || buttons[i].querySelector('.parcel').getBoundingClientRect();
+  $('#boxTitle').textContent = number(i) + ' 号盲盒';
+  const remaining = surprises[i].clues.length - clueCount[i];
+  $('#beforeShake span').textContent = remaining === 0 ? '回看两条线索'
+    : clueCount[i] ? '再摇一摇，拿第二条线索' : '先摇一摇，拿线索';
   $('#back span').textContent = ready && opened !== null ? '返回' : '换一只';
   card.hidden = true;
   $('.ritual').inert = false;
@@ -196,12 +241,11 @@ function inspectBox(shakeFirst) {
   result.setAttribute('aria-describedby','guide');
   result.showModal();
   session = handlePresent(unboxing, i, {
-    x: origin.left + origin.width/2,
-    y: origin.top + origin.height/2,
-    width: origin.width,
+    x: box.left + box.width/2,
+    y: box.top + box.height/2,
+    width: box.artWidth ?? box.width,
   }, {
     back: () => result.close(),
-    clue: () => showClue(i, true),
     chime,
     commit: () => commitChoice(i),
     reveal: () => { card.hidden = false; },
@@ -213,14 +257,27 @@ function inspectBox(shakeFirst) {
       $('#resultTitle').focus({preventScroll: true});
     },
   });
-  if (shakeFirst) session.shake();
 }
 
-action.addEventListener('click', () => inspectBox(false));
-$('#shake').addEventListener('click', () => inspectBox(true));
+action.addEventListener('click', () => openPresent());
+$('#shake').addEventListener('click', openGuess);
+$('#toUnwrap').addEventListener('click', () => {
+  if (!guessSession?.canLeave()) return;
+  const box = guessSession.bounds();
+  stopGuess();
+  guess.close();
+  openPresent(box);
+});
+$('#beforeShake').addEventListener('click', () => {
+  if (!session || !session.canLeave()) return;
+  endSession();
+  result.close();
+  openGuess();
+});
+guess.addEventListener('close', () => { if (!guess.open) stopGuess(); });
 result.addEventListener('close', () => { if (!result.open) endSession(); });
 $('#read').addEventListener('click', () => letter.showModal());
-for (const dialog of [result, letter, $('#catalog')]) {
+for (const dialog of [result, guess, letter, $('#catalog')]) {
   dialog.addEventListener('click', (event) => {
     if (event.target.closest('[data-close]') || (event.target === dialog && !dialog.classList.contains('unwrap'))) {
       dialog.close();
@@ -232,6 +289,7 @@ window.addEventListener('storage', (event) => {
   const saved = savedChoice();
   if (saved !== null) {
     if (result.open && saved !== selected) result.close();
+    if (guess.open && saved !== selected) guess.close();
     opened = selected = saved;
     render();
   }

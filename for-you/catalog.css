@@ -1,5 +1,5 @@
-/* Gift guide entry points on the machine and beside the clues. */
-#browse, #compare {
+/* Gift guide entry on the machine. */
+#browse {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -7,24 +7,11 @@
   padding-inline: .7em .95em;
   color: #a23f5b;
   font-size: 18px;
-}
-#browse {
   margin-left: auto;
   margin-right: 14px;
   background: #fff6ee;
 }
-#browse svg, #compare svg { width: 1.7em; height: 1.55em; transform: rotate(-8deg); }
-.clue-actions { display: flex; align-items: end; justify-content: center; gap: .8em; }
-#compare {
-  font-size: clamp(17px, 2.65vh, 21px);
-  height: 2.5em;
-  border: 1.5px solid #ad657a;
-  box-shadow: 0 .17em 0 #dd97aa;
-  background: #fff9f0;
-  border-radius: 3em;
-}
-#compare:active { transform: translateY(.14em); }
-.pulling #compare { opacity: .6; pointer-events: none; }
+#browse svg { width: 1.7em; height: 1.55em; transform: rotate(-8deg); }
 @media (max-width: 740px), (max-aspect-ratio: 1/1) {
   #browse { font-size: 15px; margin-right: 9px; }
 }
@@ -36,12 +23,6 @@
 }
 @media (max-width: 360px) {
   #read, #browse { font-size: 14px; gap: 4px; padding-inline: 7px 10px; }
-  #compare, #shakeAgain { font-size: 15px; }
-}
-@media (max-height: 540px) and (orientation: landscape) {
-  #browse { font-size: 14px; margin-right: 7px; }
-  .clue-actions { flex-direction: column-reverse; align-items: center; gap: 10px; }
-  #compare { font-size: 15px; min-width: 7em; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .tools { justify-content: flex-start; gap: 10px; flex-wrap: wrap; }
@@ -447,7 +428,6 @@
   .item:hover .gift-art { transform: translateY(-5%) rotate(-5deg) scale(1.08); }
   .item:nth-child(even):hover .gift-art { transform: translateY(-5%) rotate(5deg) scale(1.08); }
   #catalog .close:hover, .turn:hover { background: #ffe3e6; color: #a43b58; }
-  #compare:hover { background-color: #ffefda; }
 }
 @media (orientation: portrait), (max-width: 539px) {
   #catalog { width: min(95vw, max(294px, 67svh), 565px); }
