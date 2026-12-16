@@ -12,10 +12,12 @@
   <title>新年盲盒机 ♡ 给最喜欢的你</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fa608b' d='M16 29C-14 10 7-5 16 8 26-5 46 10 16 29Z'/%3E%3C/svg%3E">
   <link rel="preload" href="boxes.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="catalog.css?v=4">
   <script defer src="unbox.js?v=3"></script>
-  <script defer src="ribbon.js?v=3"></script>
-  <script defer src="app.js?v=3"></script>
+  <script defer src="ribbon.js?v=4"></script>
+  <script defer src="app.js?v=4"></script>
+  <script defer src="catalog.js?v=4"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
@@ -33,6 +35,18 @@
     <symbol id="sparkle" viewBox="0 0 50 50">
       <path d="M25 2Q27 22 47 24Q28 27 24 48Q21 28 4 25Q23 22 25 2Z" stroke-linejoin="round"/>
     </symbol>
+    <symbol id="bookIcon" viewBox="0 0 44 38">
+      <g stroke="#985569" stroke-linejoin="round" stroke-width="1.6">
+        <path d="M2 8Q12 4 22 10Q33 4 42 8V34Q31 31 22 36Q12 31 2 34Z" fill="#ff9ab3"/>
+        <path d="M5 4Q14 2 22 8Q30 2 39 4V30Q29 28 22 34Q14 28 5 30Z" fill="#fff8e4"/>
+        <path d="M22 8V33M26 13L35 10M26 18L35 15M26 23L32 21" fill="none" stroke-linecap="round"/>
+        <path d="M31 5V1L36 0V11L33 9L31 12Z" fill="#ff8da6" stroke-width="1"/>
+      </g>
+      <use href="#heart" x="8" y="12" width="11" height="11" fill="#f75c83"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 24 24">
+      <path d="M15 4Q10 8 6 12L15 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+    </symbol>
     <symbol id="shakeSymbol" viewBox="0 0 40 34">
       <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none">
         <g transform="rotate(-10 20 18)">
@@ -49,6 +63,9 @@
     <header class="tools">
       <button id="read" type="button" aria-haspopup="dialog">
         <svg aria-hidden="true"><use href="#envelope"/></svg>给你的信
+      </button>
+      <button id="browse" type="button" aria-haspopup="dialog" aria-controls="catalog">
+        <svg aria-hidden="true"><use href="#bookIcon"/></svg>礼物图鉴
       </button>
       <button id="music" type="button" aria-label="播放音乐" aria-pressed="false">
         <svg viewBox="0 0 36 36" aria-hidden="true">
@@ -156,7 +173,12 @@
              aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
         <div class="instructions">
           <p id="guide">捏住任一侧丝带，向外拉开</p>
-          <button type="button" id="shakeAgain"><svg aria-hidden="true"><use href="#shakeSymbol"/></svg><span>摇一摇</span></button>
+          <div class="clue-actions">
+            <button type="button" id="compare" aria-haspopup="dialog" aria-controls="catalog" hidden>
+              <svg aria-hidden="true"><use href="#bookIcon"/></svg>看图鉴
+            </button>
+            <button type="button" id="shakeAgain"><svg aria-hidden="true"><use href="#shakeSymbol"/></svg><span>摇一摇</span></button>
+          </div>
           <p id="motionInfo" role="status"></p>
         </div>
       </div>
@@ -164,11 +186,54 @@
     <article class="paper gift-card">
       <button type="button" class="close" aria-label="收起卡片" data-close>×</button>
       <p id="resultNumber"></p>
+      <div class="prize" aria-hidden="true">
+        <span class="gift-art"></span>
+        <svg><use href="#sparkle"/></svg><svg><use href="#heart"/></svg>
+      </div>
       <h2 id="resultTitle" tabindex="-1"></h2>
       <p id="resultNote"></p>
-      <p id="postscript">礼物还在偷偷准备中，先收下这份心意吧。</p>
       <button type="button" data-close class="keep">收好啦 <svg aria-hidden="true"><use href="#heart"/></svg></button>
     </article>
+  </dialog>
+
+  <dialog id="catalog" aria-label="礼物图鉴">
+    <div class="album">
+      <section class="leaf collection" aria-labelledby="catalogTitle">
+        <div class="bookmark" aria-hidden="true"><svg><use href="#heart"/></svg></div>
+        <h2 id="catalogTitle" tabindex="-1" autofocus>
+          <img src="catalog.webp" width="936" height="347" alt="礼物图鉴">
+        </h2>
+        <p class="catalog-hint">点开看看吧，顺序已经打乱啦</p>
+        <div class="items" role="group" aria-label="九件礼物"></div>
+        <p class="album-sign" lang="en" aria-hidden="true">
+          <span></span> With love, 2027 <svg><use href="#heart"/></svg> <span></span>
+        </p>
+      </section>
+      <section class="leaf feature" aria-label="礼物特写">
+        <button type="button" id="overview"><svg aria-hidden="true"><use href="#chevron"/></svg>全部礼物</button>
+        <div class="spotlight" aria-live="polite" aria-atomic="true">
+          <figure class="snapshot" aria-hidden="true">
+            <div class="photograph">
+              <span class="gift-art"></span>
+              <svg class="glint"><use href="#sparkle"/></svg>
+              <svg class="sketch" viewBox="0 0 62 54"><path d="M28 49C22 40 2 27 4 15C6 1 24 1 29 17C39 -3 61 6 55 20C51 31 36 39 28 49ZM38 14L42 12"/></svg>
+            </div>
+            <figcaption lang="en"></figcaption>
+          </figure>
+          <h3 id="giftName"></h3>
+          <p id="glimpse"></p>
+        </div>
+        <button type="button" id="previousGift" class="turn" aria-label="上一件礼物"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+        <button type="button" id="nextGift" class="turn" aria-label="下一件礼物"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+      </section>
+      <div class="binding" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <button type="button" class="close" aria-label="合上图鉴" data-close>×</button>
+      <button type="button" class="keep" id="chooseBox" data-close>
+        <span>去挑盲盒</span><svg aria-hidden="true"><use href="#heart"/></svg>
+      </button>
+    </div>
   </dialog>
 </body>
 </html>

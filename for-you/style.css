@@ -1,6 +1,6 @@
 @font-face {
   font-family: Diary;
-  src: url(diary.woff2?v=3) format('woff2');
+  src: url(diary.woff2?v=4) format('woff2');
   font-display: swap;
 }
 @font-face {
@@ -60,7 +60,7 @@ svg, .machine, h1, .memories, .tools { user-select: none; -webkit-user-select: n
   background-position: center;
   background-size: 29px 29px, 29px 29px, 100% 100%;
 }
-.diary::after, .paper::before, .print::after {
+.diary::after, .paper::before, .print::after, .leaf::after {
   position: absolute;
   content: '';
   inset: 0;
@@ -432,7 +432,6 @@ h2 { font-size: 1.5em; color: #d54069; line-height: 1.4; outline: none; }
 .signature { display: flex; justify-content: end; align-items: center; gap: .3em; color: var(--berry); }
 #resultNumber { color: #a8586f; font-size: .9em; letter-spacing: .12em; margin: .5em auto 1.25em; }
 #resultNote { margin-top: 1.1em; white-space: pre-line; }
-#postscript { font-size: .82em; margin-top: 1.65em; color: #965063; }
 .keep { font-size: 1.12em; width: 8em; margin: 1.5em auto 0; height: 2.35em; gap: .4em; border-width: 1.5px; }
 
 
