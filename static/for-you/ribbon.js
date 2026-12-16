@@ -284,7 +284,10 @@ function handlePresent(view, index, origin, callbacks) {
         return delta;
       });
     }
-    if (gesture || shakeAt !== null || rebound || progress > 0) { axis = -1; return; }
+    if (gesture || shakeAt !== null || rebound || progress > 0 || document.querySelector('#catalog[open]')) {
+      axis = -1;
+      return;
+    }
     if (axis >= 0 && event.timeStamp - last < 600) {
       if (sign * v[axis] < -7) { axis = -1; shake(); }
     } else {

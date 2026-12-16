@@ -1,39 +1,58 @@
-// 每项依次对应 01–09 号。当前线索指向悄悄话，确定礼物后一起替换 clues 和 gift。
+// 图鉴、摇盒和开盒共用这九条记录。数组顺序对应盒号，art 对应插画在图集中的位置。
+const giftPreview = true; // 正式礼物确定后设为 false，再按浏览器记住第一次拆开的盒号。
 const surprises = [
   {
-    gift: '', clues: ['只能赶上，不能打包带走。', '傍晚抬头看，天空会慢慢变成橘子汽水。'],
+    gift: '落日香水', art: 3, caption: 'Bottled sunset',
+    glimpse: '把橘子色的黄昏装进小瓶子，\n留一点在你的围巾上。',
+    clues: ['看不见它，却能记住一个人。', '对着手腕轻轻一按，空气就甜了。'],
     note: '想和你去看今年的第一场日落。\n你看天空，我偷偷看你。',
   },
   {
-    gift: '', clues: ['它会让人停下来，我却有点舍不得走。', '十字路口倒数的几十秒，刚好够我牵紧你的手。'],
+    gift: '爱心手套', art: 2, caption: 'Hold my hand',
+    glimpse: '两颗小红心，一左一右。\n天冷的时候，替我牵住你的手。',
+    clues: ['它们总是一起出门，却常常走丢一只。', '十根手指，挤进两个毛茸茸的小窝。'],
     note: '以前觉得等红灯很无聊，\n牵着你的手之后，偶尔也盼它久一点。',
   },
   {
-    gift: '', clues: ['只要一瞬间，就能留住好久。', '等我数到三，我们一起看镜头。'],
+    gift: '薄荷拍立得', art: 0, caption: 'You & me',
+    glimpse: '第一张想拍你，第二张想拍我们，\n第三张嘛，留给你来拍。',
+    clues: ['只用一瞬间，就能留下好久好久。', '咔嚓一声，慢慢吐出一张白边的小相片。'],
     note: '新年想多拍点我们的合照，\n尤其是笑到模糊的那种。',
   },
   {
-    gift: '', clues: ['它们总是成双出现，我们一人一只。', '左边给你，右边给我，同一首歌一起听。'],
-    note: '想和你戴一副耳机，\n把回去的路走成一整张专辑。',
+    gift: '香芋耳机', art: 5, caption: 'Our playlist',
+    glimpse: '歌单已经偷偷建好了，\n第一首，是你上次哼过的旋律。',
+    clues: ['戴上它，晚高峰也能变安静。', '两团香芋色的软垫，刚好包住耳朵。'],
+    note: '想和你听着同一首歌，\n把回去的路走成一整张专辑。',
   },
   {
-    gift: '', clues: ['只占三个字，却让我练习了好多遍。', '在零点贴着你耳朵说，最后一个字是“你”。'],
+    gift: '心形项链', art: 4, caption: 'Close to you',
+    glimpse: '这一颗小小的心，\n想住在离你心跳最近的地方。',
+    clues: ['小小一颗，碰到阳光就会眨眼睛。', '藏在毛衣领口，低头能看见一颗粉色的心。'],
     note: '如果零点只来得及说一句话，\n我想凑近一点，跟你说我爱你。',
   },
   {
-    gift: '', clues: ['每次碰见好玩的事，就忍不住想做这件事。', '打开聊天框，你总是第一个收到的人。'],
+    gift: '樱桃手帐', art: 7, caption: 'Little things',
+    glimpse: '电影票根、小纸条，还有路边的花，\n这些小事都值得占一页。',
+    clues: ['它每天都能装下一点新鲜事。', '翻开两颗樱桃，第一页等你写下日期。'],
     note: '看到好看的云，碰到好笑的事，\n第一个想分享的人，还是你。',
   },
   {
-    gift: '', clues: ['猜它之前，最好先留一点肚子。', '收藏夹里的小店，今晚挑一家去尝尝？'],
+    gift: '草莓蛋糕', art: 6, caption: 'Sweet as you',
+    glimpse: '最甜的那一颗留给你，\n奶油沾到鼻尖也没关系。',
+    clues: ['它怕热，也怕你刚吃饱。', '雪白的云朵上，坐着好几颗红草莓。'],
     note: '今年也想和你一起，\n把“改天去吃”都变成“今天就去”。',
   },
   {
-    gift: '', clues: ['一周才有一次，夹在两个工作日中间。', '从周一数到第三天，晚上给我留个空吧。'],
+    gift: '粉色郁金香', art: 1, caption: 'Just because',
+    glimpse: '路过花店，一眼就想到你。\n今天也没有什么特别的理由。',
+    clues: ['它会把春天提前带到你的书桌上。', '给它一只花瓶，粉色的小酒杯会慢慢打开。'],
     note: '想把一年里最普通的周三，\n也过成可以和你约会的日子。',
   },
   {
-    gift: '', clues: ['拿在手里暖暖的，甜度由你选。', '要加珍珠还是芋圆？记得帮我留一口。'],
+    gift: '丝带马克杯', art: 8, caption: 'Warm hugs',
+    glimpse: '热可可里多放两颗棉花糖，\n今晚的晚安也要甜一点。',
+    clues: ['它有一只耳朵，却从来不听话。', '系着粉色蝴蝶结，最喜欢装满热可可。'],
     note: '新的一年，想多听你讲讲你的一天。\n小到今天的奶茶有几分甜。',
   },
 ];
@@ -47,7 +66,7 @@ const unboxing = $('.unboxing');
 const card = $('.gift-card');
 const letter = $('#letter');
 const number = (i) => String(i + 1).padStart(2, '0');
-const ready = surprises.every(({ gift }) => gift.trim());
+const ready = !giftPreview && surprises.every(({ gift }) => gift.trim());
 const storageKey = 'for-you-2027-opened';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const clueIndex = surprises.map(() => -1);
@@ -63,6 +82,13 @@ function savedChoice() {
 let opened = savedChoice();
 let selected = opened;
 let session = null;
+
+function setArtwork(element, art) {
+  element.style.setProperty('--art-x', (art % 3) * 50 + '%');
+  element.style.setProperty('--art-y', Math.floor(art / 3) * 50 + '%');
+  element.dataset.art = art;
+}
+
 const buttons = surprises.map((_, i) => {
   const button = document.createElement('button');
   button.type = 'button';
@@ -104,6 +130,7 @@ function showClue(i, next) {
   $('#boxTitle').textContent = number(i) + ' 号盲盒' + (n < 0 ? '' : ' · 线索 ' + (n + 1) + '/' + clues.length);
   $('#clue').textContent = n < 0 ? '按住盒身左右晃晃，猜猜里面是什么？' : clues[n];
   $('#shakeAgain span').textContent = n < 0 ? '摇一摇' : '再摇一摇';
+  $('#compare').hidden = n < 0;
   if (next && !reducedMotion.matches) {
     $('.memo').animate([
       { rotate: '0deg', scale: '.97' },
@@ -127,11 +154,11 @@ function commitChoice(i) {
     try { localStorage.setItem(storageKey, String(i)); } catch { /* 当前页仍可保留选择。 */ }
   }
   render();
-  const { gift, note } = surprises[i];
-  $('#resultNumber').textContent = number(i) + ' 号盲盒';
-  $('#resultTitle').textContent = gift || '给你的一句悄悄话';
+  const { gift, note, art } = surprises[i];
+  $('#resultNumber').textContent = number(i) + ' 号盲盒' + (ready ? '' : ' · 礼物预览');
+  setArtwork($('.prize'), art);
+  $('#resultTitle').textContent = gift;
   $('#resultNote').textContent = note;
-  $('#postscript').hidden = Boolean(gift);
   result.setAttribute('aria-labelledby', 'resultNumber');
   return true;
 }
@@ -193,7 +220,7 @@ action.addEventListener('click', () => inspectBox(false));
 $('#shake').addEventListener('click', () => inspectBox(true));
 result.addEventListener('close', () => { if (!result.open) endSession(); });
 $('#read').addEventListener('click', () => letter.showModal());
-for (const dialog of [result, letter]) {
+for (const dialog of [result, letter, $('#catalog')]) {
   dialog.addEventListener('click', (event) => {
     if (event.target.closest('[data-close]') || (event.target === dialog && !dialog.classList.contains('unwrap'))) {
       dialog.close();
