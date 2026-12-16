@@ -48,10 +48,10 @@
   function openAlbum() {
     if (album.open) return;
     album.classList.remove('reading');
-    const comparing = result.open && !$('#compare').hidden;
-    hint.textContent = comparing ? '「' + $('#clue').textContent + '」' : introduction;
-    hint.classList.toggle('quoted', comparing);
-    $('#chooseBox span').textContent = result.open ? '继续猜猜' : '去挑盲盒';
+    const clue = guess.open && $('#clues .latest p');
+    hint.textContent = clue ? '「' + clue.textContent + '」' : introduction;
+    hint.classList.toggle('quoted', Boolean(clue));
+    $('#chooseBox span').textContent = guess.open ? '继续猜猜' : '去挑盲盒';
     display(current);
     album.showModal();
     album.scrollTop = 0;
