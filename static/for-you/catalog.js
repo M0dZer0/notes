@@ -10,12 +10,13 @@
   const introduction = hint.textContent;
   let current = 0;
 
-  const entries = gifts.map(({ gift, art }, i) => {
+  const entries = gifts.map(({ gift, shortName, art }, i) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'item';
     button.innerHTML = '<span class="gift-art" aria-hidden="true"></span><span class="item-name"></span>';
-    button.lastElementChild.textContent = gift;
+    button.lastElementChild.textContent = shortName || gift;
+    if (shortName) button.setAttribute('aria-label', gift);
     setArtwork(button, art);
     button.addEventListener('click', () => {
       album.classList.add('reading');
