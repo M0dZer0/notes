@@ -31,19 +31,19 @@
 }
 
 /* One illustration per slot, shared by the index, the print and the opened gift. */
-[data-art="0"] { --tint: #ffdae5; }
+[data-art="0"] { --tint: #ffe5c7; }
 [data-art="1"] { --tint: #fae6b9; }
-[data-art="2"] { --tint: #d8e9ff; }
-[data-art="3"] { --tint: #ffdfc6; }
+[data-art="2"] { --tint: #dedffe; }
+[data-art="3"] { --tint: #def1e3; }
 [data-art="4"] { --tint: #ffdae3; }
-[data-art="5"] { --tint: #e9dffd; }
-[data-art="6"] { --tint: #ffd9db; }
-[data-art="7"] { --tint: #def1e3; }
-[data-art="8"] { --tint: #ffe7ce; }
+[data-art="5"] { --tint: #ffdae5; }
+[data-art="6"] { --tint: #d9eeeb; }
+[data-art="7"] { --tint: #ffd9db; }
+[data-art="8"] { --tint: #ffe3cd; }
 .gift-art {
   display: block;
   aspect-ratio: 1;
-  background: url(gifts.webp) var(--art-x) var(--art-y) / 300% 300% no-repeat;
+  background: url(gifts.webp?v=6) var(--art-x) var(--art-y) / 300% 300% no-repeat;
   filter: drop-shadow(0 2px 0 #fff) drop-shadow(1px 3px 2px #92535c30);
 }
 .prize {
