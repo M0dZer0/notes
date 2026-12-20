@@ -14,10 +14,10 @@ const surprises = [
     note: '手冷的时候可以缩进袖口，\n也可以直接塞进我的口袋。',
   },
   {
-    gift: '薄荷拍立得', art: 5, caption: 'You & me',
-    glimpse: '第一张想拍你，第二张想拍我们，\n第三张嘛，留给你来拍。',
-    clues: ['只用一瞬间，就能留下好久好久。', '咔嚓一声，慢慢吐出一张白边的小相片。'],
-    note: '新年想多拍点我们的合照，\n尤其是笑到模糊的那种。',
+    gift: '佳能 SELPHY CP1500', shortName: '照片打印机', art: 5, caption: 'You & me',
+    glimpse: '把手机里舍不得删的那一张，\n印出来，夹进你正在读的书。',
+    clues: ['我能留住你的笑，却没有镜头。', '从手机相册选一张，等它落在相纸上。'],
+    note: '每年都挑一张合照吧，\n等我们老了，就有一整本新年。',
   },
   {
     gift: 'Miu Miu 粉漾香水', shortName: '粉漾香水', art: 0, caption: 'Morning dew',
