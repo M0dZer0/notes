@@ -38,12 +38,14 @@
 [data-art="4"] { --tint: #ffdae3; }
 [data-art="5"] { --tint: #e0eafb; }
 [data-art="6"] { --tint: #d9efeb; }
+/* The low, wide frame leaves more top and bottom space in its square tile. */
+[data-art="6"] .gift-art { scale: 1.18; }
 [data-art="7"] { --tint: #ffddeb; }
 [data-art="8"] { --tint: #ffe3cd; }
 .gift-art {
   display: block;
   aspect-ratio: 1;
-  background: url(gifts.webp?v=10) var(--art-x) var(--art-y) / 300% 300% no-repeat;
+  background: url(gifts.webp?v=11) var(--art-x) var(--art-y) / 300% 300% no-repeat;
   filter: drop-shadow(0 2px 0 #fff) drop-shadow(1px 3px 2px #92535c30);
 }
 .prize {
