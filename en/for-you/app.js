@@ -2,10 +2,10 @@
 const giftPreview = true; // 正式礼物确定后设为 false，再按浏览器记住第一次拆开的盒号。
 const surprises = [
   {
-    gift: '香奈儿邂逅香水', shortName: '邂逅香水', art: 8, caption: 'By chance',
-    glimpse: '如果能再偶遇你一次，\n我还是会偷偷多看你两眼。',
-    clues: ['闻得到茉莉花，也闻得到玫瑰。', '圆圆的粉色瓶身，戴着一顶小方帽。'],
-    note: '遇见你是碰巧，\n后来每次想见你，都是故意的。',
+    gift: '丝带马克杯', art: 8, caption: 'Warm hugs',
+    glimpse: '热可可里多放两颗棉花糖，\n今晚的晚安也要甜一点。',
+    clues: ['它有一只耳朵，却从来不听话。', '系着粉色蝴蝶结，最喜欢装满热可可。'],
+    note: '新的一年，想多听你讲讲你的一天。\n小到今天的奶茶有几分甜。',
   },
   {
     gift: 'lululemon Scuba 外套', shortName: '连帽外套', art: 2, caption: 'A warm hug',
@@ -14,10 +14,10 @@ const surprises = [
     note: '手冷的时候可以缩进袖口，\n也可以直接塞进我的口袋。',
   },
   {
-    gift: 'Michael Kors Tribeca 小号手袋', shortName: '黑金链条包', art: 5, caption: 'Date night',
-    glimpse: '两张电影票，一张小纸条，\n写着「今晚有空吗？」',
-    clues: ['走起路来，偶尔会叮当响。', '黑色小方格，配着金色链条。'],
-    note: '手机和钥匙都装好啦，\n空出来的那只手，给我牵吧。',
+    gift: '薄荷拍立得', art: 5, caption: 'You & me',
+    glimpse: '第一张想拍你，第二张想拍我们，\n第三张嘛，留给你来拍。',
+    clues: ['只用一瞬间，就能留下好久好久。', '咔嚓一声，慢慢吐出一张白边的小相片。'],
+    note: '新年想多拍点我们的合照，\n尤其是笑到模糊的那种。',
   },
   {
     gift: 'Miu Miu 粉漾香水', shortName: '粉漾香水', art: 0, caption: 'Morning dew',
@@ -50,10 +50,10 @@ const surprises = [
     note: '想把一年里最普通的周三，\n也过成可以和你约会的日子。',
   },
   {
-    gift: '香奈儿邂逅身体乳', shortName: '邂逅身体乳', art: 6, caption: 'Sweet dreams',
-    glimpse: '洗完澡，换上睡衣，\n被窝里也有淡淡的花香。',
-    clues: ['它最喜欢在洗完澡后出场。', '白色泵头压一压，把花香抹在手臂上。'],
-    note: '睡前还有一件小事，\n把今天没抱够的你，再抱一下。',
+    gift: '香芋耳机', art: 6, caption: 'Our playlist',
+    glimpse: '歌单已经偷偷建好了，\n第一首，是你上次哼过的旋律。',
+    clues: ['戴上它，晚高峰也能变安静。', '两团香芋色的软垫，刚好包住耳朵。'],
+    note: '想和你听着同一首歌，\n把回去的路走成一整张专辑。',
   },
 ];
 
