@@ -14,10 +14,10 @@ const surprises = [
     note: '手冷的时候可以缩进袖口，\n也可以直接塞进我的口袋。',
   },
   {
-    gift: '薄荷拍立得', art: 5, caption: 'You & me',
-    glimpse: '第一张想拍你，第二张想拍我们，\n第三张嘛，留给你来拍。',
-    clues: ['只用一瞬间，就能留下好久好久。', '咔嚓一声，慢慢吐出一张白边的小相片。'],
-    note: '新年想多拍点我们的合照，\n尤其是笑到模糊的那种。',
+    gift: 'Michael Kors Tribeca 小号手袋', shortName: '黑金链条包', art: 5, caption: 'Date night',
+    glimpse: '两张电影票，一张小纸条，\n写着「今晚有空吗？」',
+    clues: ['走起路来，偶尔会叮当响。', '黑色小方格，配着金色链条。'],
+    note: '手机和钥匙都装好啦，\n空出来的那只手，给我牵吧。',
   },
   {
     gift: 'Miu Miu 粉漾香水', shortName: '粉漾香水', art: 0, caption: 'Morning dew',
@@ -32,10 +32,10 @@ const surprises = [
     note: '如果零点只来得及说一句话，\n我想凑近一点，跟你说我爱你。',
   },
   {
-    gift: '樱桃手帐', art: 3, caption: 'Little things',
-    glimpse: '电影票根、小纸条，还有路边的花，\n这些小事都值得占一页。',
-    clues: ['它每天都能装下一点新鲜事。', '翻开两颗樱桃，第一页等你写下日期。'],
-    note: '看到好看的云，碰到好笑的事，\n第一个想分享的人，还是你。',
+    gift: 'avenement 白色连衣裙', shortName: '白色长裙', art: 3, caption: 'Twirl with me',
+    glimpse: '穿它去吹初夏的晚风吧，\n你负责转圈，我负责拍照。',
+    clues: ['轻轻转个圈，它就会开花。', '领口弯成一个 U，白色下摆像把伞。'],
+    note: '要是第一张拍糊了，\n大概是因为我光顾着看你了。',
   },
   {
     gift: '草莓蛋糕', art: 7, caption: 'Sweet as you',
