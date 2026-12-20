@@ -38,12 +38,12 @@
 [data-art="4"] { --tint: #ffdae3; }
 [data-art="5"] { --tint: #ffdae5; }
 [data-art="6"] { --tint: #d9eeeb; }
-[data-art="7"] { --tint: #ffd9db; }
+[data-art="7"] { --tint: #ffddeb; }
 [data-art="8"] { --tint: #ffe3cd; }
 .gift-art {
   display: block;
   aspect-ratio: 1;
-  background: url(gifts.webp?v=7) var(--art-x) var(--art-y) / 300% 300% no-repeat;
+  background: url(gifts.webp?v=8) var(--art-x) var(--art-y) / 300% 300% no-repeat;
   filter: drop-shadow(0 2px 0 #fff) drop-shadow(1px 3px 2px #92535c30);
 }
 .prize {

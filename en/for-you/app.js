@@ -38,10 +38,10 @@ const surprises = [
     note: '要是第一张拍糊了，\n大概是因为我光顾着看你了。',
   },
   {
-    gift: '草莓蛋糕', art: 7, caption: 'Sweet as you',
-    glimpse: '最甜的那一颗留给你，\n奶油沾到鼻尖也没关系。',
-    clues: ['它怕热，也怕你刚吃饱。', '雪白的云朵上，坐着好几颗红草莓。'],
-    note: '今年也想和你一起，\n把“改天去吃”都变成“今天就去”。',
+    gift: 'CPB超导钻光瓶精华', shortName: '钻光瓶精华', art: 7, caption: 'You glow',
+    glimpse: '借一小瓶晨光，\n跟镜子里的你说早安。',
+    clues: ['洗完脸，它第一个来报到。', '金色瓶盖下，藏着一小片蓝紫色的极光。'],
+    note: '你对着镜子护肤的时候，\n我想帮你把碎发别到耳后。',
   },
   {
     gift: '粉色郁金香', art: 1, caption: 'Just because',
