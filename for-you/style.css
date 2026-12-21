@@ -1,6 +1,6 @@
 @font-face {
   font-family: Diary;
-  src: url(diary.woff2?v=11) format('woff2');
+  src: url(diary.woff2?v=12) format('woff2');
   font-display: swap;
 }
 @font-face {
@@ -303,8 +303,13 @@ h1 img { width: 100%; height: auto; display: block; filter: drop-shadow(1px 3px 
 .spring { left: calc(var(--side) * .32); top: 25%; transform: rotate(-10deg); }
 .sunset { right: calc(var(--side) * .32); bottom: 19%; transform: rotate(9deg); }
 .sunset::before { transform: rotate(-6deg); background-color: #ffd885bd; }
-.print div { aspect-ratio: 1; background: url(memories.webp) left center / 200% 100%; }
+.print div { aspect-ratio: 1; background: url(memories.webp?v=12) left center / 200% 100%; }
 .sunset div { background-position: right center; }
+.print button { position: absolute; inset: 0; pointer-events: auto; cursor: zoom-in; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .memories .print { transition: scale .22s ease; }
+  .memories .print:hover { scale: 1.045; }
+}
 figcaption {
   display: flex;
   align-items: center;
@@ -424,6 +429,25 @@ dialog::backdrop { background: #59304365; }
   z-index: 1;
 }
 .close:focus-visible { outline-offset: -6px; }
+#memory { width: min(620px, 88vw, 73svh); }
+#memory::backdrop { background: #48253791; }
+#memory .print {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  padding: 4%;
+  transform: none;
+  animation: arrive .35s both;
+  box-shadow: 0 10px 42px #51254044;
+}
+#memory .print::before { width: 38%; left: 31%; top: -4%; height: 8.5%; }
+#memory .close {
+  top: -13px;
+  right: -12px;
+  border-radius: 50%;
+  background: #fff8f2;
+  box-shadow: 0 2px 8px #69394233;
+}
 h2 { font-size: 1.5em; color: #d54069; line-height: 1.4; outline: none; }
 .letter { padding-top: 30px; text-align: left; }
 .letter h2 { margin-bottom: .6em; font-size: 1.35em; }

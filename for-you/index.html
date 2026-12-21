@@ -8,17 +8,17 @@
   <meta name="description" content="新年的第一份心意，想让你亲手拆开。">
   <meta property="og:title" content="新年盲盒机 ♡ 给最喜欢的你">
   <meta property="og:description" content="新年的第一份心意，想让你亲手拆开。">
-  <meta property="og:image" content="https://m0dzer0.github.io/notes/for-you/memories.webp">
+  <meta property="og:image" content="https://m0dzer0.github.io/notes/for-you/memories.webp?v=12">
   <title>新年盲盒机 ♡ 给最喜欢的你</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fa608b' d='M16 29C-14 10 7-5 16 8 26-5 46 10 16 29Z'/%3E%3C/svg%3E">
   <link rel="preload" href="boxes.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=11">
-  <link rel="stylesheet" href="catalog.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="catalog.css?v=12">
   <link rel="stylesheet" href="shake.css?v=5">
   <script defer src="unbox.js?v=3"></script>
   <script defer src="shake.js?v=5"></script>
   <script defer src="ribbon.js?v=5"></script>
-  <script defer src="app.js?v=11"></script>
+  <script defer src="app.js?v=12"></script>
   <script defer src="catalog.js?v=6"></script>
 </head>
 <body>
@@ -104,12 +104,14 @@
 
     <aside class="memories" aria-label="恋爱手帐">
       <figure class="print spring">
-        <div role="img" aria-label="樱花树下依偎在一起的两个人"></div>
+        <div role="img" aria-label="青岛海边的双人水彩画，戴眼镜的男生和戴宽檐帽的女生靠在一起"></div>
         <figcaption lang="en">You &amp; Me <svg aria-hidden="true"><use href="#heart"/></svg></figcaption>
+        <button type="button" aria-label="放大青岛合影" aria-haspopup="dialog" aria-controls="memory"></button>
       </figure>
       <figure class="print sunset">
         <div role="img" aria-label="海边两只手一起比心，圈住晚霞"></div>
         <figcaption lang="en">Our little moments</figcaption>
+        <button type="button" aria-label="放大海边晚霞" aria-haspopup="dialog" aria-controls="memory"></button>
       </figure>
     </aside>
     <div class="scribbles" aria-hidden="true">
@@ -140,6 +142,10 @@
       </svg>
     </div>
   </main>
+
+  <dialog id="memory" aria-label="恋爱手帐大图">
+    <button type="button" class="close" autofocus aria-label="收起相片" data-close>×</button>
+  </dialog>
 
   <dialog id="letter" aria-labelledby="dear">
     <article class="paper letter">
