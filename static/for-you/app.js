@@ -277,7 +277,16 @@ $('#beforeShake').addEventListener('click', () => {
 guess.addEventListener('close', () => { if (!guess.open) stopGuess(); });
 result.addEventListener('close', () => { if (!result.open) endSession(); });
 $('#read').addEventListener('click', () => letter.showModal());
-for (const dialog of [result, guess, letter, $('#catalog')]) {
+const memory = $('#memory');
+for (const print of document.querySelectorAll('.memories .print')) {
+  print.querySelector('button').addEventListener('click', () => {
+    const photo = print.cloneNode(true);
+    photo.querySelector('button').remove();
+    memory.replaceChildren(photo, memory.querySelector('.close'));
+    memory.showModal();
+  });
+}
+for (const dialog of [result, guess, letter, memory, $('#catalog')]) {
   dialog.addEventListener('click', (event) => {
     if (event.target.closest('[data-close]') || (event.target === dialog && !dialog.classList.contains('unwrap'))) {
       dialog.close();
