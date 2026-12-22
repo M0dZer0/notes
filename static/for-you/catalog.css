@@ -45,7 +45,7 @@
 .gift-art {
   display: block;
   aspect-ratio: 1;
-  background: url(gifts.webp?v=12) var(--art-x) var(--art-y) / 300% 300% no-repeat;
+  background: url(gifts.webp?v=13) var(--art-x) var(--art-y) / 300% 300% no-repeat;
   filter: drop-shadow(0 2px 0 #fff) drop-shadow(1px 3px 2px #92535c30);
 }
 .prize {
@@ -66,6 +66,10 @@
   letter-spacing: .05em;
   word-break: keep-all;
   text-wrap: balance;
+}
+.prize[data-art="1"] + #resultTitle {
+  white-space: pre-line;
+  font-size: 1.32em;
 }
 @media (max-height: 640px) {
   #result .gift-card { padding-block: 24px; max-height: 94svh; }
@@ -384,6 +388,10 @@
   color: #bc4164;
   padding: 0 .25em;
   letter-spacing: .08em;
+}
+.spotlight[data-art="1"] #giftName {
+  font-size: 5.1cqw;
+  letter-spacing: .035em;
 }
 #glimpse {
   position: absolute;
