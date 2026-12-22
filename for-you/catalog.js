@@ -1,8 +1,13 @@
-// Only the illustrations determine the album order. Browsing never selects a box.
+// Album positions refer to artwork IDs, independently of the numbered boxes.
 (() => {
   const album = $('#catalog');
   const single = matchMedia('(orientation: portrait), (max-width: 539px)');
-  const gifts = [...surprises].sort((a, b) => a.art - b.art);
+  const albumOrder = [
+    2, 5, 0,
+    6, 1, 8,
+    7, 4, 3,
+  ];
+  const gifts = albumOrder.map(art => surprises.find(gift => gift.art === art));
   const spotlight = $('.spotlight');
   const overview = $('#overview');
   const list = $('.items');
