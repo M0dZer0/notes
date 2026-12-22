@@ -44,10 +44,10 @@ const surprises = [
     note: '你对着镜子护肤的时候，\n我想帮你把碎发别到耳后。',
   },
   {
-    gift: '粉色郁金香', art: 1, caption: 'Just because',
-    glimpse: '路过花店，一眼就想到你。\n今天也没有什么特别的理由。',
-    clues: ['它会把春天提前带到你的书桌上。', '给它一只花瓶，粉色的小酒杯会慢慢打开。'],
-    note: '想把一年里最普通的周三，\n也过成可以和你约会的日子。',
+    gift: '野兽派 × Hello Kitty\n植绒手捧永生花', shortName: '手捧永生花', art: 1, caption: 'A rose for you',
+    glimpse: '让她在书桌上乖乖坐好，\n等你一抬头，就把花递给你。',
+    clues: ['一支粉色的甜筒，放多久都不会化。', '蝴蝶结戴在耳边，甜筒里开着玫瑰。'],
+    note: '这朵花会开很久，\n下次见面，我还会带花来。',
   },
   {
     gift: 'JINS 眼镜框', art: 6, caption: 'Eyes on you',
