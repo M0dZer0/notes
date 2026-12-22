@@ -1,11 +1,12 @@
 // 数组顺序对应盒号，art 对应图集位置。图鉴小格可用简称，特写和开盒都显示全名。
-const giftPreview = true; // 正式礼物确定后设为 false，再按浏览器记住第一次拆开的盒号。
+// 正式链接记住第一次拆开的盒号。试拆链接可以反复体验，不读写正式选择。
+const giftPreview = new URLSearchParams(location.search).get('preview') === '1';
 const surprises = [
   {
-    gift: '丝带马克杯', art: 8, caption: 'Warm hugs',
-    glimpse: '热可可里多放两颗棉花糖，\n今晚的晚安也要甜一点。',
-    clues: ['它有一只耳朵，却从来不听话。', '系着粉色蝴蝶结，最喜欢装满热可可。'],
-    note: '新的一年，想多听你讲讲你的一天。\n小到今天的奶茶有几分甜。',
+    gift: 'DJI Osmo Mobile 9', shortName: '大疆手机云台', art: 8, caption: 'Us in motion',
+    glimpse: '再去青岛的时候，\n把海风和你的笑声一起录下来。',
+    clues: ['你走走停停，我都能跟上。', '轻轻把手机夹好，边走边拍也很稳。'],
+    note: '这次我把手机架好，\n再跑进画面里，牵住你的手。',
   },
   {
     gift: 'lululemon Scuba 外套', shortName: '连帽外套', art: 2, caption: 'A warm hug',
@@ -26,10 +27,10 @@ const surprises = [
     note: '下次见面想多抱你一会儿，\n让我的毛衣也沾一点你的香气。',
   },
   {
-    gift: '心形项链', art: 4, caption: 'Close to you',
-    glimpse: '这一颗小小的心，\n想住在离你心跳最近的地方。',
-    clues: ['小小一颗，碰到阳光就会眨眼睛。', '藏在毛衣领口，低头能看见一颗粉色的心。'],
-    note: '如果零点只来得及说一句话，\n我想凑近一点，跟你说我爱你。',
+    gift: '香奈儿精致呵护组合', shortName: '护手润唇套装', art: 4, caption: 'A little kiss',
+    glimpse: '护手霜和润唇膏装进小白包，\n还留了个位置，想塞张情书。',
+    clues: ['冬天的好搭档，住在小白包里。', '一个管牵手，一个管亲亲。'],
+    note: '等你涂好护手霜，我来牵手。\n等你涂好润唇膏，换你亲我。',
   },
   {
     gift: 'avenement 白色连衣裙', shortName: '白色长裙', art: 3, caption: 'Twirl with me',
@@ -68,6 +69,7 @@ const card = $('.gift-card');
 const letter = $('#letter');
 const number = (i) => String(i + 1).padStart(2, '0');
 const ready = !giftPreview && surprises.every(({ gift }) => gift.trim());
+const invitation = ready ? '每只都能摇一摇，只能拆一只哦' : '礼物预览，可以反复摇盒和试拆';
 const storageKey = 'for-you-2027-opened';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const clueCount = surprises.map(() => 0);
@@ -121,7 +123,7 @@ function render() {
   const revisit = selected !== null && selected === opened;
   const count = selected === null ? 0 : clueCount[selected];
   const collected = count > 0 && count === surprises[selected].clues.length;
-  hint.textContent = selected === null ? '挑一只盲盒，拆之前可以先摇一摇'
+  hint.textContent = selected === null ? invitation
     : revisit ? number(selected) + ' 号盲盒，专属于你'
     : collected ? number(selected) + ' 号的线索集齐啦，猜到了吗？'
     : count ? number(selected) + ' 号还有一条线索，再摇一次吧'

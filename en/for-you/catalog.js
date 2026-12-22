@@ -4,8 +4,8 @@
   const single = matchMedia('(orientation: portrait), (max-width: 539px)');
   const albumOrder = [
     2, 5, 0,
-    6, 1, 8,
-    7, 4, 3,
+    4, 1, 6,
+    7, 8, 3,
   ];
   const gifts = albumOrder.map(art => surprises.find(gift => gift.art === art));
   const spotlight = $('.spotlight');

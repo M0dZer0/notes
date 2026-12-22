@@ -45,7 +45,7 @@
 .gift-art {
   display: block;
   aspect-ratio: 1;
-  background: url(gifts.webp?v=13) var(--art-x) var(--art-y) / 300% 300% no-repeat;
+  background: url(gifts.webp?v=15) var(--art-x) var(--art-y) / 300% 300% no-repeat;
   filter: drop-shadow(0 2px 0 #fff) drop-shadow(1px 3px 2px #92535c30);
 }
 .prize {
@@ -253,6 +253,7 @@
 }
 .item-name {
   position: relative;
+  white-space: nowrap;
   font-size: 3.72cqw;
   line-height: 1.32;
   letter-spacing: .025em;
