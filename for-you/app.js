@@ -1,6 +1,4 @@
 // 数组顺序对应盒号，art 对应图集位置。图鉴小格可用简称，特写和开盒都显示全名。
-// 正式链接记住第一次拆开的盒号。试拆链接可以反复体验，不读写正式选择。
-const giftPreview = new URLSearchParams(location.search).get('preview') === '1';
 const surprises = [
   {
     gift: 'DJI Osmo Mobile 9', shortName: '大疆手机云台', art: 8, caption: 'Us in motion',
@@ -68,23 +66,14 @@ const unboxing = $('.unboxing');
 const card = $('.gift-card');
 const letter = $('#letter');
 const number = (i) => String(i + 1).padStart(2, '0');
-const ready = !giftPreview && surprises.every(({ gift }) => gift.trim());
-const invitation = ready ? '每只都能摇一摇，只能拆一只哦' : '礼物预览，可以反复摇盒和试拆';
-const storageKey = 'for-you-2027-opened';
+const giftPreview = new URLSearchParams(location.search).get('preview') === '1'
+  || surprises.some(({ gift }) => !gift.trim());
+const invitation = giftPreview ? '礼物预览，可以反复摇盒和试拆' : '每只都能摇一摇，也能反复拆哦';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const clueCount = surprises.map(() => 0);
+const opened = new Set();
 let guessSession = null;
-
-function savedChoice() {
-  if (!ready) return null;
-  try {
-    const value = localStorage.getItem(storageKey);
-    return /^[0-8]$/.test(value) ? Number(value) : null;
-  } catch { return null; }
-}
-
-let opened = savedChoice();
-let selected = opened;
+let selected = null;
 let session = null;
 
 function setArtwork(element, art) {
@@ -118,18 +107,17 @@ const buttons = surprises.map((_, i) => {
 function render() {
   buttons.forEach((button, i) => {
     button.setAttribute('aria-pressed', String(i === selected));
-    button.disabled = ready && opened !== null && i !== opened;
   });
-  const revisit = selected !== null && selected === opened;
+  const revisit = opened.has(selected);
   const count = selected === null ? 0 : clueCount[selected];
   const collected = count > 0 && count === surprises[selected].clues.length;
   hint.textContent = selected === null ? invitation
-    : revisit ? number(selected) + ' 号盲盒，专属于你'
+    : revisit ? '可以再拆一次，也可以换一只哦'
     : collected ? number(selected) + ' 号的线索集齐啦，猜到了吗？'
     : count ? number(selected) + ' 号还有一条线索，再摇一次吧'
     : '选中了 ' + number(selected) + ' 号，摇一摇可以拿线索哦';
   $('#shake span').textContent = collected ? '看线索' : '摇一摇';
-  $('#actionText').textContent = revisit ? '再看一次' : '拆盲盒';
+  $('#actionText').textContent = revisit ? '再拆一次' : '拆盲盒';
 }
 
 function showClues(i, active = -1) {
@@ -168,7 +156,6 @@ function openGuess() {
   const i = selected;
   const total = surprises[i].clues.length;
   $('#guessTitle span').textContent = number(i) + ' 号线索卡';
-  $('#swap span').textContent = ready && opened !== null ? '返回' : '换一只';
   showClues(i, clueCount[i] - 1);
   guess.showModal();
   $('.ticket').scrollTop = 0;
@@ -181,27 +168,15 @@ function openGuess() {
   if (clueCount[i] < total) guessSession.shake();
 }
 
-// Reading clues and partial drags are reversible. Only a released knot counts.
-function commitChoice(i) {
-  const stored = savedChoice();
-  if (stored !== null && stored !== i) {
-    result.close();
-    opened = selected = stored;
-    render();
-    return false;
-  }
-  opened = selected = i;
-  if (ready && stored === null) {
-    try { localStorage.setItem(storageKey, String(i)); } catch { /* 当前页仍可保留选择。 */ }
-  }
+function prepareGift(i) {
+  opened.add(i);
   render();
   const { gift, note, art } = surprises[i];
-  $('#resultNumber').textContent = number(i) + ' 号盲盒' + (ready ? '' : ' · 礼物预览');
+  $('#resultNumber').textContent = number(i) + ' 号盲盒' + (giftPreview ? ' · 礼物预览' : '');
   setArtwork($('.prize'), art);
   $('#resultTitle').textContent = gift;
   $('#resultNote').textContent = note;
   result.setAttribute('aria-labelledby', 'resultNumber');
-  return true;
 }
 
 function endSession() {
@@ -234,7 +209,6 @@ function openPresent(from) {
   const remaining = surprises[i].clues.length - clueCount[i];
   $('#beforeShake span').textContent = remaining === 0 ? '回看两条线索'
     : clueCount[i] ? '再摇一摇，拿第二条线索' : '先摇一摇，拿线索';
-  $('#back span').textContent = ready && opened !== null ? '返回' : '换一只';
   card.hidden = true;
   $('.ritual').inert = false;
   unboxing.hidden = false;
@@ -249,7 +223,7 @@ function openPresent(from) {
   }, {
     back: () => result.close(),
     chime,
-    commit: () => commitChoice(i),
+    prepare: () => prepareGift(i),
     reveal: () => { card.hidden = false; },
     finish() {
       endSession();
@@ -295,16 +269,6 @@ for (const dialog of [result, guess, letter, memory, $('#catalog')]) {
     }
   });
 }
-window.addEventListener('storage', (event) => {
-  if (event.key !== storageKey) return;
-  const saved = savedChoice();
-  if (saved !== null) {
-    if (result.open && saved !== selected) result.close();
-    if (guess.open && saved !== selected) guess.close();
-    opened = selected = saved;
-    render();
-  }
-});
 render();
 
 // 轻声的八小节循环，只在用户主动点按音乐键之后播放。

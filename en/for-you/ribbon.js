@@ -119,7 +119,8 @@ function handlePresent(view, index, origin, callbacks) {
 
   // Reaching the end is reversible. Only a deliberate release counts.
   function untie() {
-    if (!active() || progress < 1 || !callbacks.commit()) return;
+    if (!active() || progress < 1) return;
+    callbacks.prepare();
     releasedAt = performance.now();
     gesture = rebound = null;
     view.classList.add('released');

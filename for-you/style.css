@@ -221,7 +221,6 @@ h1 img { width: 100%; height: auto; display: block; filter: drop-shadow(1px 3px 
   transform: scale(1.1);
 }
 .box[aria-pressed=true] .tag::before { content: '♥'; font: .62em sans-serif; margin-right: .25em; }
-.box:disabled .parcel { opacity: .58; }
 .controls {
   position: absolute;
   top: 80.7%;
