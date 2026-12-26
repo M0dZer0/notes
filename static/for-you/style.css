@@ -301,10 +301,10 @@ h1 img { width: 100%; height: auto; display: block; filter: drop-shadow(1px 3px 
   clip-path: polygon(1% 0%, 99% 0, 98% 15%, 100% 31%, 98% 47%, 99% 66%, 98% 84%, 100% 100%, 1% 100%, 2% 82%, 0% 57%, 2% 42%, 0 28%, 2% 15%);
 }
 .spring { left: calc(var(--side) * .32); top: 25%; transform: rotate(-10deg); }
-.sunset { right: calc(var(--side) * .32); bottom: 19%; transform: rotate(9deg); }
-.sunset::before { transform: rotate(-6deg); background-color: #ffd885bd; }
-.print div { aspect-ratio: 1; background: url(memories.webp?v=12) left center / 200% 100%; }
-.sunset div { background-position: right center; }
+.moments { right: calc(var(--side) * .32); bottom: 19%; transform: rotate(9deg); }
+.moments::before { transform: rotate(-6deg); background-color: #ffd885bd; }
+.print div { aspect-ratio: 1; background: url(memories.webp?v=17) left center / 200% 100%; }
+.moments div { background-position: right center; }
 .print button { position: absolute; inset: 0; pointer-events: auto; cursor: zoom-in; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .memories .print { transition: scale .22s ease; }
@@ -320,7 +320,7 @@ figcaption {
   gap: .18em;
   padding-top: .24em;
 }
-.sunset figcaption { font-size: 11.6cqw; }
+.moments figcaption { font-size: 11.6cqw; }
 figcaption svg, .signature svg { fill: #ff90a7; stroke: #e55074; stroke-width: 1; width: .76em; transform: rotate(11deg); }
 .scribbles svg { position: absolute; height: auto; }
 .plane { left: calc(var(--side) * .14); width: calc(var(--side) * .56); bottom: 12%; transform: rotate(-8deg); }
@@ -372,7 +372,7 @@ figcaption svg, .signature svg { fill: #ff90a7; stroke: #e55074; stroke-width: 1
     padding: 2%;
   }
   .spring { transform: rotate(-7deg); }
-  .sunset { transform: rotate(7deg); }
+  .moments { transform: rotate(7deg); }
   .scribbles { width: min(100%, calc(var(--size) * 1.16)); }
   .stars { width: 7%; left: 4%; top: 11%; }
   .bow { width: 11%; right: 4%; top: 9.5%; }
