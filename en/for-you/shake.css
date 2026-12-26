@@ -195,14 +195,6 @@
 #shakeAgain svg:nth-child(2), .collected #shakeAgain svg:first-child { display: none; }
 .collected #shakeAgain svg:nth-child(2) { display: block; width: 1.1em; }
 .shaking #shakeAgain svg:first-child { animation: tune .18s linear infinite; }
-.collected #shakeAgain {
-  color: #96616b;
-  background: #f9eeea;
-  border: 1px dashed #d6aaad;
-  box-shadow: none;
-  text-shadow: none;
-  -webkit-text-stroke: 0;
-}
 .collected #compare { background: #ffe7eb; }
 .collected #toUnwrap { text-decoration: underline; text-decoration-color: #ed9dae; text-underline-offset: .36em; }
 #toUnwrap {

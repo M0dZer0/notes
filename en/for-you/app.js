@@ -122,10 +122,12 @@ function render() {
 
 function showClues(i, active = -1) {
   const list = $('#clues');
+  const shakeAgain = $('#shakeAgain');
   const complete = clueCount[i] === surprises[i].clues.length;
   guess.classList.toggle('collected', complete);
-  $('#shakeAgain span').textContent = complete ? '线索集齐' : '再摇一摇';
-  $('#shakeAgain').disabled = complete || guess.classList.contains('shaking');
+  shakeAgain.querySelector('span').textContent = complete ? '线索集齐' : '再摇一摇';
+  shakeAgain.toggleAttribute('data-close', complete);
+  shakeAgain.disabled = !complete && guess.classList.contains('shaking');
   $('#shakeArea').setAttribute('aria-label', complete ? '晃一晃礼盒' : '摇动礼盒获取线索');
   $('#compare').disabled = !clueCount[i];
   surprises[i].clues.forEach((text, n) => {

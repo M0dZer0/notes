@@ -78,7 +78,7 @@ function handleGuess(view, index, revealHint, chime) {
       }
       if (age >= .66 || reduced.matches) {
         shakeAt = null;
-        shakeButton.disabled = view.classList.contains('collected');
+        shakeButton.disabled = false;
         unwrap.disabled = false;
         view.classList.remove('shaking');
       } else {
@@ -102,7 +102,7 @@ function handleGuess(view, index, revealHint, chime) {
     shakeAt = performance.now();
     hintGiven = false;
     view.classList.add('shaking');
-    shakeButton.disabled = true;
+    shakeButton.disabled = !shakeButton.hasAttribute('data-close');
     unwrap.disabled = true;
     chime(4);
     schedule();
@@ -130,7 +130,9 @@ function handleGuess(view, index, revealHint, chime) {
     });
   }
   on(area, 'click', event => { if (!dragged || event.detail === 0) shake(); });
-  on(shakeButton, 'click', shake);
+  on(shakeButton, 'click', () => {
+    if (!shakeButton.hasAttribute('data-close')) shake();
+  });
   on(window, 'resize', schedule);
   on(reduced, 'change', schedule);
 
