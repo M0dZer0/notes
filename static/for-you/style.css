@@ -1,6 +1,6 @@
 @font-face {
   font-family: Diary;
-  src: url(diary.woff2?v=16) format('woff2');
+  src: url(diary.woff2?v=22) format('woff2');
   font-display: swap;
 }
 @font-face {
@@ -448,8 +448,9 @@ dialog::backdrop { background: #59304365; }
   box-shadow: 0 2px 8px #69394233;
 }
 h2 { font-size: 1.5em; color: #d54069; line-height: 1.4; outline: none; }
-.letter { padding-top: 30px; text-align: left; }
+.letter { padding-top: 30px; max-height: 90svh; text-align: left; }
 .letter h2 { margin-bottom: .6em; font-size: 1.35em; }
+.letter p { text-wrap: balance; }
 .letter p + p { margin-top: .8em; }
 .seal { width: 3em; height: 2.7em; transform: rotate(-9deg); margin: 0 auto .6em; }
 .signature { display: flex; justify-content: end; align-items: center; gap: .3em; color: var(--berry); }
