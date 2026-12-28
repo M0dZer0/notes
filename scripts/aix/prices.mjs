@@ -159,9 +159,24 @@ function deepseek(html) {
   });
 }
 
+// Some Tencent Cloud edges serve the full document but not its Markdown
+// export. Match the tab by label, never by display order or active styling.
+function singaporeHtml(html) {
+  const $ = load(html);
+  const groups = $('.tse-tabs').filter((_, group) => /^Language models$/i.test(clean($(group).prev().text())));
+  if (groups.length !== 1) return;
+  const tabs = groups.children('.tse-tabs__bar').find('.tse-tabs__item-label')
+    .map((_, node) => clean($(node).text())).get();
+  const panels = groups.children('.tse-tabs__cont');
+  const index = tabs.indexOf('Singapore');
+  if (index === -1 || index !== tabs.lastIndexOf('Singapore') || panels.length !== tabs.length) return;
+  return panels.eq(index).html();
+}
+
 function hy(md, market) {
   const cn = market === 'cny';
-  const segment = md.split(cn ? '【广州】' : '【Singapore】')[1]?.split('【')[0];
+  const segment = !cn && md.includes('tse-tabs__cont') ? singaporeHtml(md)
+    : md.split(cn ? '【广州】' : '【Singapore】')[1]?.split('【')[0];
   if (!segment) return [];
   const rows = tables(segment)[0]?.rows;
   if (!same(rows?.[0], cn

@@ -199,6 +199,37 @@ test('HY maps a renamed API alias by the official model label in the intended re
   assert.deepEqual(readers.HY(doc, 'cny'), []);
 });
 
+test('HY retries the official HTML on Markdown 404 and uses only the Singapore USD tab', async () => {
+  const prices = value => table([['Model Name', 'Model (API Parameter)', 'Condition', 'Peak',
+    'Input USD / million', 'Output USD / million', 'Cache USD / million', 'Write 5min', 'Write 1h'],
+    ['Hy4', 'hy4', '-', '-', value, '2.501', '0.042', '-', '-']]);
+  const html = '<h2>Language models</h2><div class="tse-tabs"><div class="tse-tabs__bar">' +
+    '<div class="tse-tabs__item-label">Guangzhou</div><div class="tse-tabs__item-label">Singapore</div></div>' +
+    '<div class="tse-tabs__cont is-active">' + prices('1.4') + '</div>' +
+    '<div class="tse-tabs__cont">' + prices('0.834') + '</div></div>';
+  assert.deepEqual(readers.HY(html.replace('Singapore', 'Tokyo'), 'usd'), []);
+  assert.deepEqual(readers.HY(html.replace('Guangzhou', 'Singapore'), 'usd'), []);
+  assert.deepEqual(readers.HY(html.replaceAll('USD', 'CNY'), 'usd'), []);
+  const china = '【广州】' + table([['模型名称', '调用参数', '条件', '峰谷', '输入元/百万', '输出元/百万',
+    '缓存命中元/百万', '写入5min', '写入1h'], ['Hy4', 'hy4', '-', '-', '6', '18', '0.3', '-', '-']]);
+  const prior = {...initial, checked: day, fx: reference('cfets', day, 6.8, day),
+    issues: [{source: 'HY', message: 'HY 国际站'}],
+    models: [{id: 'hy4', family: 'HY', name: 'Hy4', revision: 'Hy4', usd: quote, cny: quote}]};
+  const urls = [];
+  const next = await refresh(prior, {day, retry: true, fetchText: async url => {
+    urls.push(url);
+    if (url === families.HY.usd + '.md') throw new Error('HTTP 404');
+    if (url === families.HY.cny + '.md') return china;
+    if (url === families.HY.usd) return html;
+    throw new Error('unexpected request');
+  }});
+  assert.deepEqual(next.issues, []);
+  assert.equal(next.models[0].usd.input, 0.834);
+  assert.equal(next.models[0].usd.checked, day);
+  assert.equal(next.models[0].cny.input, 6);
+  assert.deepEqual(urls.sort(), [families.HY.usd + '.md', families.HY.usd, families.HY.cny + '.md'].sort());
+});
+
 test('file checks are idempotent, daily, dry-run aware, and protect concurrent edits', async t => {
   const dir = await mkdtemp(join(tmpdir(), 'aix-test-'));
   t.after(() => rm(dir, {recursive: true, force: true}));

@@ -55,7 +55,8 @@ export function priceSources() {
   return Object.entries(families).flatMap(([family, config]) => markets.filter(m => config[m]).map(market => {
     const url = config[market];
     const fetchUrl = family === 'HY' || family === 'Gemini' ? url + '.md' : url;
-    return {family, market, url, fetchUrl, read: readers[family]};
+    const alternatives = family === 'HY' && market === 'usd' ? [url, url + '?lang=en'] : [];
+    return {family, market, url, fetchUrl, alternatives, read: readers[family]};
   }));
 }
 
@@ -168,14 +169,23 @@ export async function refresh(previous, {day, fetchText, retry = false, log = ()
       return null;
     }
   };
-  const page = async ({family, market, id, url, fetchUrl, read}) => {
+  const page = async ({family, market, id, url, fetchUrl, alternatives = [], read}) => {
     const source = label(family, market) + (id ? ' ' + id : '');
     return await attempt(family, source, async () => {
-      const items = read(await fetchText(fetchUrl), market, day);
-      if (!items.length || items.length > 80 || id && (items.length !== 1 || items[0].id !== id)) {
-        throw new Error('未找到符合计费规则的模型');
+      const errors = [];
+      for (const endpoint of [fetchUrl, ...alternatives]) {
+        try {
+          const items = read(await fetchText(endpoint), market, day);
+          if (!items.length || items.length > 80 || id && (items.length !== 1 || items[0].id !== id)) {
+            throw new Error('未找到符合计费规则的模型');
+          }
+          if (endpoint !== fetchUrl) log(source + ' · 已通过官方备用页面核对 ' + endpoint);
+          return items.map(item => ({family, market, url, item}));
+        } catch (error) {
+          errors.push(error.message);
+        }
       }
-      return items.map(item => ({family, market, url, item}));
+      throw new Error(errors.join(' / '));
     }) ?? [];
   };
   const [base, sheets, eci, fx] = await Promise.all([
@@ -197,6 +207,7 @@ export async function refresh(previous, {day, fetchText, retry = false, log = ()
     }, day)) : null,
   ]);
   const {models, checkedQuotes} = mergePrices(previous.models, [...base, ...sheets].flat(), day, warn, needed);
+  log('[AIx] 本次从官方价目表核对 ' + checkedQuotes + ' 份报价');
 
   const newRelease = models.some((m, i) => m.id !== previous.models[i]?.id || m.revision !== previous.models[i]?.revision);
   const board = !needed('eci') && newRelease ? await attempt('eci', 'Epoch ECI', () => fetchText(eciFile)) : eci;
