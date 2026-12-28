@@ -5,6 +5,7 @@ import {models, families, fx, benchmarks, scales, asOf} from '../src/data/aix.mj
 import {reference} from '../src/data/aix-exchange.mjs';
 import {estimate, defaults, hyDiscountAvailable, presets, changeUsage, sortRows, frontier, makeCsv, number}
   from '../src/components/AIx/pricing.mjs';
+import {layout} from '../src/components/AIx/scatter.mjs';
 
 const usage = presets['日常对话'];
 // Fixed examples exercise the formulas independently of tomorrow's list prices.
@@ -152,6 +153,59 @@ test('frontier drops missing, equal-cost weaker, and more expensive equivalent o
   const rows = [[5, 20], [7, 20], [5, 30], [3, null], [2, 20], [9, 30], [8, 40]]
     .map(([total, score]) => ({total, score}));
   assert.deepEqual(frontier(rows, 'total'), [rows[4], rows[2], rows[6]]);
+});
+
+test('same-price GLM points retain their ECI heights even in a dense group', () => {
+  // Freeze the original collision so daily price and benchmark updates cannot mask it.
+  const rows = [
+    ['GLM-5.3', 17.1, 156.81], ['GLM-5.4', 17.1, 157.52], ['Qwen4 Max', 17.25, 159.55],
+    ['DeepSeek V4 Pro', 14.74, 155.68], ['Qwen4 35B', 1.05, 150.88], ['GPT-6.3 Astra', 124, 174.66],
+  ].map(([name, total, score]) => ({id: name.toLowerCase(), name, family: name.split(/[- 0-9]/)[0], total, score}));
+  const scale = {min: 150, max: 180, step: 5};
+  for (const width of [266, 332, 550, 734]) {
+    for (const data of [rows, rows.toReversed(), rows.slice(0, 2)]) {
+      const {points, top, bottom} = layout(data, 'total', width, 216, scale);
+      const [older, newer] = rows.slice(0, 2).map(row => points.find(p => p.row === row));
+      assert.equal(newer.x, older.x);
+      near(older.y - newer.y, .71 * (bottom - top) / (scale.max - scale.min));
+      assert.ok(newer.areas.hit && older.areas.hit && newer.areas.hit !== older.areas.hit);
+      assert.ok(newer.areas.nearby.includes(older.row.id) && older.areas.nearby.includes(newer.row.id));
+      assert.equal(Boolean(newer.label), Boolean(older.label));
+      if (width === 734) assert.ok(newer.label.y < older.label.y);
+    }
+  }
+});
+
+test('coincident markers stay on the same coordinates and expose all matching models', () => {
+  const rows = ['One', 'Two', 'Three'].map(id => ({id, name: id, family: 'GLM', score: 156, total: 17}));
+  const {points} = layout(rows, 'total', 332, 216, {min: 150, max: 180, step: 5});
+  assert.ok(points.every(p => p.x === points[0].x && p.y === points[0].y));
+  assert.equal(new Set(points.map(p => p.areas.hit)).size, rows.length);
+  for (const p of points) assert.deepEqual(new Set(p.areas.nearby), new Set(rows.map(r => r.id)));
+});
+
+test('scatter positions follow the axes across full model lists, benchmarks and cost modes', () => {
+  for (const [version, cost] of [['eci', 'total'], ['current', 'total'], ['current', 'task'], ['archive', 'total']]) {
+    const scale = scales[version];
+    for (const workload of Object.values(presets)) {
+      const rows = models.map(m => estimate(m, workload, {...defaults, version}))
+        .filter(row => row.score != null && row[cost] > 0);
+      if (!rows.length) continue;
+      for (const width of [332, 734]) {
+        const {points, top, bottom, line} = layout(rows, cost, width, 216, scale);
+        assert.equal(points.length, rows.length);
+        for (const p of points) {
+          near((bottom - p.y) / (bottom - top), (p.row.score - scale.min) / (scale.max - scale.min));
+          if (p.best) assert.ok(line.some(([x, y]) => p.x === x && p.y === y));
+        }
+        const byCost = points.toSorted((a, b) => a.row[cost] - b.row[cost]);
+        for (let i = 1; i < byCost.length; i++) {
+          const a = byCost[i - 1], b = byCost[i];
+          assert.ok(a.row[cost] === b.row[cost] ? a.x === b.x : a.x < b.x);
+        }
+      }
+    }
+  }
 });
 
 test('breakdowns reconcile at all settings and CSV has no missing numeric values', () => {

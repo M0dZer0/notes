@@ -251,9 +251,7 @@
   transform: translate(-50%,-50%);
 }
 .point::before {
-  position: relative;
-  left: var(--dx);
-  top: var(--dy);
+  clip-path: var(--dot-clip, none);
   content: '';
   width: 12px;
   height: 12px;
@@ -266,6 +264,7 @@
 :global([data-theme='dark']) .point::before {background: color-mix(in srgb, var(--dot) 76%, white);}
 .best::before {width: 14px; height: 14px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--dot) 14%, transparent);}
 .point:is(:hover,:focus-visible)::before {transform: scale(1.35);}
+.plot .point:focus-visible {outline-offset: -2px;}
 .tooltip {
   position: absolute;
   pointer-events: none;
@@ -484,6 +483,21 @@
 .sources b {margin-right: auto;}
 .detailLinks {gap: 1.15rem; margin-top: 1.2rem; flex-wrap: wrap;}
 .page .copy {color: var(--muted); font-family: var(--ifm-font-family-monospace); font-size: .86rem; user-select: text;}
+.nearby {display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; font-size: .8rem;}
+.nearby span {width: 100%; color: var(--muted);}
+.nearby button {
+  flex: auto;
+  min-height: 38px;
+  padding: .4rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  overflow-wrap: anywhere;
+}
+.nearby button:hover, .nearby button[aria-pressed='true'] {
+  background: var(--home-chip-bg);
+  color: var(--blue);
+  border-color: var(--home-accent);
+}
 .quote {display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: var(--home-chip-bg); color: var(--home-soft-text);}
 .snapshot {display: grid; grid-template-columns: repeat(3, 1fr); padding: .9rem 0; color: var(--muted); background: var(--field); border-radius: .85rem; font-size: .78rem; text-align: center;}
 .snapshot div + div {border-left: 1px solid var(--line);}

@@ -166,7 +166,7 @@ function CopyID({id}) {
   </button>;
 }
 
-export function Details({row, usage, options, onClose}) {
+export function Details({row, usage, options, onClose, nearby, onSelect}) {
   const {benchmarks, hyDiscountAvailable} = options.catalog;
   const conversion = appliedRate(options);
   const family = families[row.family];
@@ -177,7 +177,14 @@ export function Details({row, usage, options, onClose}) {
   const amount = v => currency + number(v, true);
   const price = v => currency + number(v);
   return <Modal onClose={onClose} title={<><Logo family={row.family} size={26}/>{row.name}</>}>
-    <CopyID id={row.id} />
+    <CopyID key={row.id} id={row.id} />
+    {nearby.length > 1 && <div className={styles.nearby} role="group" aria-label="图中相邻模型">
+      <span>图中相邻模型 · {benchmark.short}</span>
+      {nearby.map(m => <button type="button" key={m.id} aria-pressed={row.id === m.id}
+        onClick={() => onSelect(m.id)}>
+        <Logo family={m.family} size={16} />{m.name} <b>{m.score}</b>
+      </button>)}
+    </div>}
     <div className={styles.quote}>
       <div><span>{integer(usage.count)} 次预估费用</span><strong>{amount(row.total)}</strong></div>
       <div><span>单次费用</span><strong>{price(row.total / usage.count)}</strong></div>

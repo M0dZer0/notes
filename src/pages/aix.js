@@ -92,7 +92,9 @@ export default function AIx() {
         {(panel === 'settings' || panel === 'exchange') && <Settings options={settings}
           exchange={exchange} hyDiscountAvailable={hyDiscountAvailable} rateOnly={panel === 'exchange'} onClose={close}
           onApply={value => {setSettings(value); close();}} />}
-        {detail && <Details row={detail} options={options} usage={usage} onClose={close} />}
+        {detail && <Details row={detail} options={options} usage={usage} onClose={close}
+          nearby={rows.filter(r => panel.nearby?.includes(r.id) && r.score != null).sort((a, b) => b.score - a.score)}
+          onSelect={id => setPanel({...panel, id})} />}
       </div>
     </main>
   </Layout>;
