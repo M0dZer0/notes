@@ -1,0 +1,108 @@
+name: AIx data
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Beijing 09:37. The 18:37 run retries missing sources only.
+    - cron: '37 1,10 * * *'
+
+permissions: {}
+concurrency:
+  group: aix-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.repository == 'M0dZer0/notes' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.feed.outputs.changed }}
+      base: ${{ steps.feed.outputs.base }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run aix:test
+      - id: feed
+        name: Check official sources and validate the new snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/aix.json"
+          base=$(git ls-remote --heads origin refs/heads/aix-data | cut -f1)
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          if [[ -n "$base" ]]; then
+            git fetch --no-tags --depth=1 origin refs/heads/aix-data
+            test "$(git rev-parse FETCH_HEAD)" = "$base"
+            test "$(git ls-tree --name-only FETCH_HEAD)" = 'aix.json'
+            git show FETCH_HEAD:aix.json > "$file"
+            cp "$file" "$file.previous"
+          fi
+          args=("$file")
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then args+=(--force); fi
+          node scripts/aix/online.mjs "${args[@]}"
+          node --input-type=module - "$file" <<'JS'
+          import {readFileSync, appendFileSync} from 'node:fs';
+          const feed = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+          const {checked, eciDate, fx, models, issues} = feed;
+          const prices = models.flatMap(m => [m.usd, m.cny]).filter(Boolean);
+          const lines = [
+            '## AIx · ' + checked,
+            '- 已收录 ' + models.length + ' 款，今日新增或换版 ' + models.filter(m => m.firstSeen === checked).length + ' 款',
+            '- 当日核对报价 ' + prices.filter(p => p.checked === checked).length + ' / ' + prices.length,
+            '- ECI ' + models.filter(m => m.eci).length + ' 款 · ' + eciDate,
+            '- USD/CNY ' + fx.rate + ' · ' + fx.date,
+          ];
+          if (issues.length) {
+            const sources = [...new Set(issues.map(i => i.source))].join(', ');
+            lines.push('- 待重试 ' + sources);
+            console.log('::warning::AIx 将重试 ' + sources);
+          }
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n');
+          JS
+          if ! cmp -s "$file" "$file.previous"; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+      - if: steps.feed.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: aix-feed
+          path: ${{ runner.temp }}/aix.json
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: collect
+    if: needs.collect.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: aix-feed
+      - name: Publish only the validated file to aix-data
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ needs.collect.outputs.base }}
+        run: |
+          set -euo pipefail
+          [[ -f aix.json && ! -L aix.json ]]
+          git init -q -b aix-data
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          if [[ -n "$BASE" ]]; then
+            git fetch --no-tags --depth=1 origin refs/heads/aix-data
+            test "$(git rev-parse FETCH_HEAD)" = "$BASE"
+            git reset --soft FETCH_HEAD
+          fi
+          git add -- aix.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update AIx data'
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/aix-data

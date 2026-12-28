@@ -40,6 +40,8 @@ const config = {
   locales: ['zh-Hans', 'en'],
   },
 
+  plugins: [require.resolve('./scripts/aix/dev.cjs')],
+
   presets: [
     [
       'classic',
@@ -82,6 +84,7 @@ const config = {
             label: 'Notes',
           },
           {to: 'https://m0dzer0.github.io', label: 'Blog', position: 'left'},
+          {to: '/aix', label: 'AIx', position: 'left'},
           {
             href: 'https://github.com/m0dzer0',
             label: 'GitHub',
