@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-28T05:36:43.049Z",
+  "generatedAt": "2026-12-28T05:40:30.694Z",
   "checked": "2026-12-28",
   "eciDate": "2026-12-28",
   "fx": {
@@ -9,20 +9,7 @@
     "provider": "cfets",
     "url": "https://www.chinamoney.com.cn/chinese/bkccpr/"
   },
-  "issues": [
-    {
-      "source": "HY",
-      "message": "HY 国际站"
-    },
-    {
-      "source": "HY",
-      "message": "HY 国际站 · hy4"
-    },
-    {
-      "source": "HY",
-      "message": "HY 国际站 · hy4-flash"
-    }
-  ],
+  "issues": [],
   "models": [
     {
       "id": "gpt-6.3-astra",
