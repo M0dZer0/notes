@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-30T08:26:27.877Z",
-  "checked": "2026-12-30",
-  "eciDate": "2026-12-30",
+  "generatedAt": "2026-12-30T17:55:22.540Z",
+  "checked": "2026-12-31",
+  "eciDate": "2026-12-31",
   "fx": {
     "date": "2026-12-30",
     "rate": 6.6998,
@@ -21,7 +21,7 @@
         "read": 0.4,
         "write": 10,
         "extended": 20,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "long": {
         "input": 16,
@@ -47,7 +47,7 @@
         "read": 0.1,
         "write": 2.5,
         "extended": 5,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "long": {
         "input": 4,
@@ -73,7 +73,7 @@
         "read": 0.05,
         "write": 1.25,
         "extended": 2.5,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "long": {
         "input": 2,
@@ -99,7 +99,7 @@
         "read": 0.01,
         "write": 0.125,
         "extended": 0.25,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "long": {
         "input": 0.2,
@@ -125,7 +125,7 @@
         "read": 0.2,
         "write": 5,
         "extended": 8,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 176.46,
@@ -143,7 +143,7 @@
         "read": 0.2,
         "write": 10,
         "extended": 16,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 172.61,
@@ -161,7 +161,7 @@
         "read": 0.1,
         "write": 2.5,
         "extended": 4,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 169.65,
@@ -179,7 +179,7 @@
         "read": 0.01,
         "write": 0.125,
         "extended": 0.2,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "long": {
         "input": 0.5,
@@ -203,7 +203,7 @@
         "input": 3,
         "output": 15,
         "read": 0.15,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 171.15,
@@ -219,7 +219,7 @@
         "input": 4,
         "output": 20,
         "read": 0.2,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 169.82,
@@ -235,7 +235,7 @@
         "input": 1.5,
         "output": 7.5,
         "read": 0.075,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 167,
@@ -251,7 +251,7 @@
         "input": 1.5,
         "output": 7.5,
         "read": 0.075,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 165.76,
@@ -269,7 +269,7 @@
         "read": 0.006,
         "write": 0.3,
         "extended": 0.6,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 2,
@@ -277,7 +277,7 @@
         "read": 0.04,
         "write": 2,
         "extended": 4,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       }
     },
     {
@@ -290,7 +290,7 @@
         "read": 0.2,
         "write": 2,
         "extended": 4,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 13,
@@ -298,7 +298,7 @@
         "read": 1.3,
         "write": 13,
         "extended": 26,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 161.21,
@@ -316,7 +316,7 @@
         "read": 0.3,
         "write": 3,
         "extended": 6,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 20,
@@ -324,7 +324,7 @@
         "read": 2,
         "write": 20,
         "extended": 40,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 158.48,
@@ -340,13 +340,13 @@
         "input": 1.4,
         "output": 4.4,
         "read": 0.26,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 8,
         "output": 28,
         "read": 2,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 157.48,
@@ -362,13 +362,13 @@
         "input": 0.15,
         "output": 0.5,
         "read": 0.03,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 0.8,
         "output": 2.8,
         "read": 0.23,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 153.43,
@@ -384,13 +384,13 @@
         "input": 1.4,
         "output": 4.4,
         "read": 0.26,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 8,
         "output": 28,
         "read": 2,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 156.76,
@@ -406,13 +406,13 @@
         "input": 0.8,
         "output": 3.1,
         "read": 0.05,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 5,
         "output": 20,
         "read": 0.3,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       }
     },
     {
@@ -423,13 +423,13 @@
         "input": 0.15,
         "output": 0.6,
         "read": 0.015,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 1,
         "output": 4,
         "read": 0.1,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       }
     },
     {
@@ -446,7 +446,7 @@
           "output": 0.6,
           "read": 0.003
         },
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 2,
@@ -457,7 +457,7 @@
           "output": 4,
           "read": 0.02
         },
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 160.33,
@@ -479,7 +479,7 @@
           "output": 1.98,
           "read": 0.022
         },
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 9,
@@ -490,7 +490,7 @@
           "output": 13.5,
           "read": 0.15
         },
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 155.87,
@@ -508,7 +508,7 @@
         "read": 0.075,
         "write": 1.875,
         "extended": 3,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 10,
@@ -516,7 +516,7 @@
         "read": 0.5,
         "write": 12.5,
         "extended": 20,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 159.61,
@@ -534,7 +534,7 @@
         "read": 0.003,
         "write": 0.075,
         "extended": 0.12,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 0.4,
@@ -542,7 +542,7 @@
         "read": 0.02,
         "write": 0.5,
         "extended": 0.8,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 150.69,
@@ -563,13 +563,13 @@
         "input": 0.834,
         "output": 2.501,
         "read": 0.042,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 6,
         "output": 18,
         "read": 0.3,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "eci": {
         "value": 160.41,
@@ -586,13 +586,13 @@
         "input": 0.07,
         "output": 0.281,
         "read": 0.003,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 0.5,
         "output": 2,
         "read": 0.02,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       }
     },
     {
@@ -604,13 +604,13 @@
         "input": 0.37,
         "output": 1.25,
         "read": 0.075,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       },
       "cny": {
         "input": 2,
         "output": 7,
         "read": 0.57,
-        "checked": "2026-12-30"
+        "checked": "2026-12-31"
       }
     }
   ]
