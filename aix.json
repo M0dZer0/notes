@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-30T17:55:22.540Z",
+  "generatedAt": "2026-12-31T08:29:19.159Z",
   "checked": "2026-12-31",
   "eciDate": "2026-12-31",
   "fx": {
-    "date": "2026-12-30",
-    "rate": 6.6998,
+    "date": "2026-12-31",
+    "rate": 6.6988,
     "provider": "cfets",
     "url": "https://www.chinamoney.com.cn/chinese/bkccpr/"
   },
